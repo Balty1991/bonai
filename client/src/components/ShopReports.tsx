@@ -8,6 +8,7 @@ import { isoToday, type AppData } from "@/lib/finance-data";
 import { buildReport, change, reportText, reportTitle, type FixedGroupId, type QuantityUnit, type ReportGrain, type ReportRow } from "@/lib/reports";
 import { quickIcon } from "@/lib/quick-expense";
 import { habitInsights } from "@/lib/habit-insights";
+import { CategoryItemRow } from "@/components/CategoryItemRow";
 import { receiptsLabel, t } from "@/lib/i18n";
 
 /** „12,4 kg”, „3,5 l”, „46 buc”, cu spațiu nedespărțitor. */
@@ -49,6 +50,7 @@ function Rows({ rows, limit, icon }: { rows: Array<ReportRow & { extra?: string 
   const [all, setAll] = useState(false);
   // O categorie apăsată își arată produsele cumpărate în perioada raportului.
   const [open, setOpen] = useState<string>();
+  const [openItem, setOpenItem] = useState<string>();
   const shown = all ? rows : rows.slice(0, limit);
   const max = Math.max(1, ...rows.map((row) => row.amount));
   const head = (row: ReportRow & { extra?: string }) => <>
@@ -58,9 +60,7 @@ function Rows({ rows, limit, icon }: { rows: Array<ReportRow & { extra?: string 
   return <>
     <ul className="sh-list bn-report-rows">{shown.map((row) => <li key={row.key} className={row.items?.length ? "has-items" : undefined}>
       {row.items?.length ? <button type="button" className="bn-report-row-btn" aria-label={t("Vezi articolele din {category}", { category: t(row.label) })} aria-expanded={open === row.key} onClick={() => setOpen(open === row.key ? undefined : row.key)}>{head(row)}<ChevronDown size={16} aria-hidden="true" className="bn-report-chev" style={{ transform: open === row.key ? "rotate(180deg)" : undefined }} /></button> : head(row)}
-      {open === row.key && row.items && <ul className="bn-report-items" aria-label={t("Ce ai luat la {category}", { category: t(row.label) })}>{row.items.slice(0, 30).map((item) => <li key={item.label}>
-        <span>{item.label === "Rând fără nume" ? t(item.label) : item.label}{item.count > 1 && <small> · {t("{count} ori", { count: item.count })}</small>}</span><b>{lei(item.amount)}</b>
-      </li>)}{row.items.length > 30 && <li className="sh-muted">{t("și încă {count}", { count: row.items.length - 30 })}</li>}</ul>}
+      {open === row.key && row.items && <ul className="bn-report-items" aria-label={t("Ce ai luat la {category}", { category: t(row.label) })}>{row.items.slice(0, 30).map((item) => <CategoryItemRow key={item.label} item={item} open={openItem === `${row.key}|${item.label}`} onToggle={() => setOpenItem(openItem === `${row.key}|${item.label}` ? undefined : `${row.key}|${item.label}`)} />)}{row.items.length > 30 && <li className="sh-muted">{t("și încă {count}", { count: row.items.length - 30 })}</li>}</ul>}
     </li>)}</ul>
     {rows.length > limit && <button type="button" className="sh-link" aria-expanded={all} onClick={() => setAll(!all)}>{all ? t("Arată mai puțin") : t("Vezi toate ({count})", { count: rows.length })} <ChevronDown size={16} aria-hidden="true" style={{ transform: all ? "rotate(180deg)" : undefined }} /></button>}
   </>;

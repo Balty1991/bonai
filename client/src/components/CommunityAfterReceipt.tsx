@@ -13,8 +13,11 @@ import { t } from "@/lib/i18n";
 
 const lei = (value: number) => leiRon(value).replace(/\s?RON/, " lei");
 const unit = (per: string) => per === "kg" ? "/kg" : per === "l" ? "/l" : t("/buc");
-/** Invitația vine după ce omul a văzut aplicația cu câteva bonuri ale lui, nu la primul. */
-const INVITE_AFTER = 3;
+/**
+ * Invitația vine imediat după primul bon salvat: omul tocmai a văzut ce citește BonAI și are în față
+ * produsele pentru care ar afla prețurile din oraș. (Până la 2.9.3 venea abia la al treilea bon.)
+ */
+const INVITE_AFTER = 1;
 
 export function CommunityAfterReceipt({ data, items, city: receiptCity }: { data: AppData; items: ReadonlyArray<ProductObservation>; city?: string }) {
   const [pref, setPref] = useState(readCommunity);

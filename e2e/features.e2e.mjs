@@ -343,6 +343,8 @@ const FEATURES = {
     const text = await items.innerText();
     if (!/Lapte Zuzu/.test(text) || !/Pâine albă/.test(text)) fail(`produsele categoriei lipsesc: ${text}`);
     if ((await row.getAttribute("aria-expanded")) !== "true") fail("rândul nu spune că e deschis");
+    await items.locator(".bn-item-btn", { hasText: "Lapte Zuzu" }).first().click();
+    await waitFor(() => items.locator(".bn-item-seen").first().isVisible(), "bonurile cu Lapte Zuzu în Rapoarte");
     const out = await page.evaluate(() => Array.from(document.querySelectorAll(".bn-report-items *")).filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1).length);
     if (out) fail(`produsele ies din ecran (${out})`);
     await shot(page, `report-category-${theme}`, items);
@@ -360,6 +362,14 @@ const FEATURES = {
     const text = await items.innerText();
     if (!/Lapte Zuzu/.test(text) || !/Pâine albă/.test(text)) fail(`articolele categoriei lipsesc: ${text}`);
     if ((await row.getAttribute("aria-expanded")) !== "true") fail("categoria nu spune că e deschisă");
+    // Un produs atins arată bonurile din care vine: ziua, magazinul, suma.
+    const product = items.locator(".bn-item-btn", { hasText: "Lapte Zuzu" }).first();
+    await product.click();
+    const seen = items.locator(".bn-item-seen").first();
+    await waitFor(() => seen.isVisible(), "bonurile cu Lapte Zuzu");
+    const seenText = await seen.innerText();
+    if (!/lei/.test(seenText) || !/\d{4}/.test(seenText)) fail(`bonurile produsului nu arată ziua și suma: ${seenText}`);
+    if ((await product.getAttribute("aria-expanded")) !== "true") fail("produsul nu spune că e deschis");
     const out = await page.evaluate(() => Array.from(document.querySelectorAll(".bn-receipt-stats *")).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.right > window.innerWidth + 1; }).map((el) => `${el.className || el.tagName}`).slice(0, 4));
     if (out.length) fail(`Statistici iese din ecran: ${out.join(" | ")}`);
     await shot(page, `stats-category-${theme}`, page.locator(".bn-rs-categories"));

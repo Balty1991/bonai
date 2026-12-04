@@ -10,11 +10,12 @@ import { isBankCost } from "./debts-tracker";
 import { productObservations } from "./personal-inflation";
 import { receiptVendorName } from "./price-history";
 import { fixedCostEntries, spendEntries } from "./quick-expense";
+import type { ItemSeen } from "./shop-stats";
 
 export type ReportGrain = "day" | "week" | "month" | "quarter" | "year";
 export type FixedGroupId = "rates" | "loans" | "bank" | "subscriptions" | "bills";
 /** Ce s-a cumpărat într-o categorie: produsul (sau cheltuiala fără bon), cât s-a dat și de câte ori. */
-export type ReportItem = { label: string; amount: number; count: number };
+export type ReportItem = { label: string; amount: number; count: number; seen?: ItemSeen[] };
 export type ReportRow = { key: string; label: string; amount: number; previous: number; count: number; items?: ReportItem[] };
 export type FixedItem = { id: string; title: string; amount: number; date: string };
 export type FixedGroup = { id: FixedGroupId; total: number; previous: number; items: FixedItem[] };
@@ -68,7 +69,7 @@ type RowAcc = { label: string; amount: number; count: number; items?: Map<string
 
 function rows(now: Map<string, RowAcc>, before: Map<string, number>): ReportRow[] {
   return Array.from(now, ([key, row]) => ({ key, label: row.label, amount: r2(row.amount), previous: r2(before.get(key) || 0), count: row.count,
-    ...(row.items ? { items: Array.from(row.items.values()).map((item) => ({ ...item, amount: r2(item.amount) })).sort((a, b) => b.amount - a.amount) } : {}) })).sort((a, b) => b.amount - a.amount);
+    ...(row.items ? { items: Array.from(row.items.values()).map((item) => ({ ...item, amount: r2(item.amount), seen: item.seen?.sort((a, b) => b.date.localeCompare(a.date)) })).sort((a, b) => b.amount - a.amount) } : {}) })).sort((a, b) => b.amount - a.amount);
 }
 
 /** Pe categorii, cu produsele din fiecare: același produs de pe bonuri diferite se adună într-un rând. */
@@ -84,8 +85,9 @@ function byCategory(list: Receipt[]) {
       row.amount += line.amount; row.count += 1;
       const name = (line.label || "").trim() || "Rând fără nume";
       const itemKey = foldRomanian(name).toLowerCase();
-      const item = row.items!.get(itemKey) || { label: name, amount: 0, count: 0 };
+      const item = row.items!.get(itemKey) || { label: name, amount: 0, count: 0, seen: [] };
       item.amount += line.amount; item.count += 1;
+      item.seen!.push({ id: entry.id, date: entry.date, vendor: entry.vendor || "", amount: r2(line.amount) });
       row.items!.set(itemKey, item);
       out.set(key, row);
     }
