@@ -3,6 +3,7 @@ import { BarChart3, ChevronLeft, ChevronRight, ScanLine, Store, X } from "lucide
 import { isoToday, type AppData } from "@/lib/finance-data";
 import { filterReceiptStatsData, periodRange, periodStats, receiptStoreKey, type CategoryItem, type Grain } from "@/lib/shop-stats";
 import { CATEGORY_COLORS } from "@/lib/receipt-review-model";
+import { CategoryItemRow } from "@/components/CategoryItemRow";
 import { receiptsLabel, t } from "@/lib/i18n";
 
 const PERIODS: Array<[Grain, string]> = [
@@ -23,6 +24,7 @@ export function ReceiptStats({ data, onScan }: { data: AppData; onScan: () => vo
   const [selectedStore, setSelectedStore] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [compareOpen, setCompareOpen] = useState(false);
+  const [openItem, setOpenItem] = useState<string | null>(null);
   const [firstMonth, setFirstMonth] = useState(() => periodRange("month", isoToday(), -1).from.slice(0, 7));
   const [secondMonth, setSecondMonth] = useState(() => isoToday().slice(0, 7));
   const today = isoToday();
@@ -224,9 +226,7 @@ export function ReceiptStats({ data, onScan }: { data: AppData; onScan: () => vo
             : (part.items.length === 1 ? t("1 articol · atinge pentru detalii") : t("{count} articole · atinge pentru detalii", { count: part.items.length }))}</small>
           <span className="bn-rs-category-track" aria-hidden="true"><i style={{ width: `${Math.min(100, part.amount / Math.max(1, categoryTotal) * 100)}%`, background: part.color }} /></span>
         </button>
-        {selectedCategory === part.category && part.items.length > 0 && <ul className="bn-rs-items" aria-label={t("Ce ai luat la {category}", { category: t(part.category) })}>{part.items.slice(0, 30).map((item) => <li key={item.label}>
-          <span>{item.label === "Rând fără nume" ? t(item.label) : item.label}{item.count > 1 && <small> · {t("{count} ori", { count: item.count })}</small>}</span><b>{lei(item.amount)}</b>
-        </li>)}{part.items.length > 30 && <li className="bn-rs-items-more">{t("și încă {count}", { count: part.items.length - 30 })}</li>}</ul>}
+        {selectedCategory === part.category && part.items.length > 0 && <ul className="bn-rs-items" aria-label={t("Ce ai luat la {category}", { category: t(part.category) })}>{part.items.slice(0, 30).map((item) => <CategoryItemRow key={item.label} item={item} open={openItem === `${part.category}|${item.label}`} onToggle={() => setOpenItem((current) => current === `${part.category}|${item.label}` ? null : `${part.category}|${item.label}`)} />)}{part.items.length > 30 && <li className="bn-rs-items-more">{t("și încă {count}", { count: part.items.length - 30 })}</li>}</ul>}
       </li>)}</ul>
     </section>}
 

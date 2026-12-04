@@ -198,6 +198,13 @@ export function SyncPanel({ connected, busy, online, password, setPassword, noti
     {!canUseFamilySync() || phoneBlocked ? <aside className="bf-sync-local-only" role="note">
       <p className="bf-kicker">{t("BONAI FAMILIE")}</p>
       <p>{t("Al doilea telefon intră în BonAI Familie: {year} lei/an sau {month} lei/lună. Pe un singur telefon, totul rămâne gratuit.", { year: BONUT_PRICES.familie.year.toLocaleString("ro-RO", { minimumFractionDigits: 2 }), month: BONUT_PRICES.familie.month.toLocaleString("ro-RO", { minimumFractionDigits: 2 }) })}</p>
+      {/* Ce primești concret, ca prețul să nu stea singur (raportul #140). */}
+      <ul className="bf-sync-family-gets">
+        <li>{t("Aceeași listă de cumpărături pe toate telefoanele: ce bifează unul în magazin, vede și celălalt, pe loc.")}</li>
+        <li>{t("Bonurile tuturor la un loc: un singur total pe lună, aceleași statistici și prețuri.")}</li>
+        <li>{t("Garanțiile, facturile și abonamentele familiei, la zi pe fiecare telefon.")}</li>
+        <li>{t("Plus tot ce e în Pro: inflația ta, cât ai economisit, alerte de preț.")}</li>
+      </ul>
     </aside> : null}
     <div className="bf-sync-hero"><Users size={25} /><p className="bf-kicker">{connected ? t("FAMILIE CONECTATĂ") : t("SINCRONIZARE")}</p><h2>{connected ? t("Sesiunea familiei este activă.") : t("Sincronizare criptată, în timp real, între telefoane.")}</h2><p>{t("Datele se criptează pe telefon. Serverul vede doar un pachet pe care nu-l poate citi.")}</p></div>
     {readAppMode() === "shop" ? <aside className="bf-sync-local-only" role="note">

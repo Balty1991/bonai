@@ -5939,4 +5939,11 @@ export const en: Record<string, string> = {
   "1 articol": "1 item",
   "Atinge o categorie ca să vezi ce ai cumpărat.": "Tap a category to see what you bought.",
   "{receipts} luna asta": "{receipts} this month",
+  "Vezi bonurile cu {item}": "See receipts with {item}",
+  "Bonurile cu {item}": "Receipts with {item}",
+  "luna asta · reduceri ale magazinelor": "this month · stores' own discounts",
+  "Aceeași listă de cumpărături pe toate telefoanele: ce bifează unul în magazin, vede și celălalt, pe loc.": "The same shopping list on every phone: what one person ticks off in the store, the others see right away.",
+  "Bonurile tuturor la un loc: un singur total pe lună, aceleași statistici și prețuri.": "Everyone's receipts in one place: one monthly total, the same statistics and prices.",
+  "Garanțiile, facturile și abonamentele familiei, la zi pe fiecare telefon.": "The family's warranties, bills and subscriptions, up to date on every phone.",
+  "Plus tot ce e în Pro: inflația ta, cât ai economisit, alerte de preț.": "Plus everything in Pro: your inflation, what you saved, price alerts.",
 };

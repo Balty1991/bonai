@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.9.4 (250)
+
+Din ideile raportului săptămânal #140:
+
+- **De unde vine suma unui produs**: în Statistici și în Rapoarte → Pe categorii, atingi un produs și vezi bonurile din care vine (ziua, magazinul și cât a costat acolo), cel mai nou primul.
+- **Prețurile din oraș**, invitația vine acum după primul bon salvat, nu după al treilea, cât omul are în față produsele pentru care ar afla prețurile.
+- **Sincronizare → BonAI Familie**: sub preț scrie concret ce primești (aceeași listă pe toate telefoanele, bonurile la un loc, garanții/facturi/abonamente comune, plus tot ce e în Pro).
+- **Acasă → „Ai economisit”**: sub sumă scrie „luna asta · reduceri ale magazinelor”, ca să fie clar că banii vin din reducerile de pe bonuri, nu de la aplicație.
+- **Securitate (#140)**: `websocket-driver` 0.8.3 (adus de Firebase; avertizări noi din noiembrie), iar pe server și `cross-spawn` 7.1.2 și `fast-xml-parser` 5.12.1.
+
 ## 2.9.3 (249)
 
 - **Statistici → Pe categorii**: atingi o categorie și vezi ce ai cumpărat în ea în perioada aleasă: fiecare produs o singură dată (același produs de pe mai multe bonuri se adună), cu suma și de câte ori. Sub fiecare categorie scrie câte articole are; a doua atingere închide lista. Test e2e nou: `statscat`.

@@ -1563,3 +1563,15 @@ html[data-app="shop"] body .bf-app.os-shell nav.os-dock.os-dock-v2.os-dock-shop 
     box-shadow: 0 0 0 2px var(--os-dock-bg, var(--os-surface));
   }
 }
+
+/* Statistici și Rapoarte: un produs atins arată bonurile din care vine (ziua, magazinul, suma). */
+html[data-app="shop"] :is(.bn-report-items, .bn-rs-items) > li.bn-item-row:has(> .bn-item-btn) { display: block; }
+.bn-item-btn { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; min-height: 32px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.bn-item-btn > span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.bn-item-btn > b { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bn-item-chev { flex: none; align-self: center; color: var(--bn-muted); }
+.bn-item-btn:focus-visible { outline: 2px solid var(--bn-accent); outline-offset: 2px; border-radius: 6px; }
+.bn-item-seen { display: grid; gap: 4px; margin: 4px 0 6px; padding: 6px 0 2px 12px; list-style: none; border-left: 2px solid color-mix(in srgb, var(--bn-accent) 40%, var(--bn-edge)); }
+.bn-item-seen > li { display: flex; justify-content: space-between; gap: 10px; color: var(--bn-muted); font-size: 12px; }
+.bn-item-seen > li > span { min-width: 0; overflow-wrap: anywhere; }
+.bn-item-seen > li > b { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }

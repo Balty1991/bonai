@@ -87,9 +87,14 @@ describe("categoria își arată produsele", () => {
     ];
     const sweets = buildReport(d, "month", "2026-10-20").categories.find((row) => row.key === "Dulciuri")!;
     expect(sweets.amount).toBe(19.5);
-    expect(sweets.items).toEqual([
+    expect(sweets.items).toMatchObject([
       { label: "Ciocolată cu lapte", amount: 15, count: 2 },
       { label: "Biscuiți", amount: 4.5, count: 1 },
+    ]);
+    // Atingi produsul și vezi bonurile din care vine, cel mai nou primul.
+    expect(sweets.items![0].seen).toEqual([
+      { id: "s2", date: "2026-10-10", vendor: "Profi", amount: 7.5 },
+      { id: "s1", date: "2026-10-03", vendor: "Lidl", amount: 7.5 },
     ]);
   });
 
@@ -101,6 +106,6 @@ describe("categoria își arată produsele", () => {
       { id: "b", vendor: "Profi", amount: 0, category: "Cumpărături", date: "2026-10-10", lines: [L("4", "lapte zuzu", 8), L("5", "", 2)] },
     ];
     const alimente = buildReport(d, "month", "2026-10-20").categories.find((row) => row.key === "Alimente")!;
-    expect(alimente.items).toEqual([{ label: "Lapte Zuzu", amount: 15, count: 2 }, { label: "Pâine", amount: 5, count: 1 }, { label: "Rând fără nume", amount: 2, count: 1 }]);
+    expect(alimente.items).toMatchObject([{ label: "Lapte Zuzu", amount: 15, count: 2 }, { label: "Pâine", amount: 5, count: 1 }, { label: "Rând fără nume", amount: 2, count: 1 }]);
   });
 });

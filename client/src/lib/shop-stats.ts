@@ -5,7 +5,9 @@ export type Grain = "day" | "week" | "month" | "year";
 export type Bucket = { key: string; label: string; total: number };
 export type PeriodStats = { from: string; to: string; title: string; total: number; previous: number; count: number; buckets: Bucket[]; categories: Array<{ category: string; amount: number; items: CategoryItem[] }> };
 /** Un produs dintr-o categorie: același nume de pe bonuri diferite se adună într-un rând. */
-export type CategoryItem = { label: string; amount: number; count: number };
+/** Unde și când a apărut produsul: câte un rând pe bon, cel mai nou primul. */
+export type ItemSeen = { id: string; date: string; vendor: string; amount: number };
+export type CategoryItem = { label: string; amount: number; count: number; seen: ItemSeen[] };
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const at = (s: string) => new Date(`${s}T12:00:00Z`);
@@ -82,13 +84,14 @@ export function periodStats(receipts: Receipt[], grain: Grain, anchor: string, o
       cat.amount += l.amount;
       const name = (l.label || "").trim() || "Rând fără nume";
       const itemKey = foldRomanian(name).toLowerCase();
-      const item = cat.items.get(itemKey) || { label: name, amount: 0, count: 0 };
+      const item = cat.items.get(itemKey) || { label: name, amount: 0, count: 0, seen: [] };
       item.amount += l.amount; item.count += 1;
+      item.seen.push({ id: r.id, date: r.date, vendor: r.vendor, amount: r2(l.amount) });
       cat.items.set(itemKey, item);
       cats.set(key, cat);
     }
   }
-  return { from, to, title: title(grain, from, to), total: r2(scoped.reduce((s, r) => s + r.amount, 0)), previous: r2(sumIn(receipts, prev.from, prev.to).reduce((s, r) => s + r.amount, 0)), count: scoped.length, buckets, categories: Array.from(cats.entries()).map(([category, cat]) => ({ category, amount: r2(cat.amount), items: Array.from(cat.items.values()).map((item) => ({ ...item, amount: r2(item.amount) })).sort((a, b) => b.amount - a.amount) })).sort((a, b) => b.amount - a.amount) };
+  return { from, to, title: title(grain, from, to), total: r2(scoped.reduce((s, r) => s + r.amount, 0)), previous: r2(sumIn(receipts, prev.from, prev.to).reduce((s, r) => s + r.amount, 0)), count: scoped.length, buckets, categories: Array.from(cats.entries()).map(([category, cat]) => ({ category, amount: r2(cat.amount), items: Array.from(cat.items.values()).map((item) => ({ ...item, amount: r2(item.amount), seen: item.seen.sort((a, b) => b.date.localeCompare(a.date)) })).sort((a, b) => b.amount - a.amount) })).sort((a, b) => b.amount - a.amount) };
 }
 
 /** Bonurile pe luni (cea mai nouă prima), cu totalul lunii. */
