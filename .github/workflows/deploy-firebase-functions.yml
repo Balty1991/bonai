@@ -202,4 +202,8 @@ jobs:
           [ "$status" = "401" ]
 
       - name: Scanează bonurile de test (e2e/receipts)
+        # „groq” doar se compară (nu oprește publicarea): arată dacă rezerva de ultimă instanță citește bonurile.
+        env:
+          RECEIPT_PROVIDERS: auto,groq
+          RECEIPT_PRIMARY: auto
         run: node e2e/receipt-smoke.mjs
