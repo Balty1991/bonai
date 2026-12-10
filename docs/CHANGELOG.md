@@ -1,5 +1,9 @@
 # Changelog
 
+## Server, 10.12.2026 (fără versiune nouă de aplicație)
+
+- **Scanarea când Gemini e supraîncărcat**: toate cele trei modele Gemini răspundeau 503 („modelul e supraîncărcat”), iar rezerva Claude nu mai avea credit, așa că bonul nu se citea deloc. Acum: o reîncercare scurtă (1,5 s) la 503, un Gemini Lite din generația dinainte (altă capacitate) și, ca ultimă rezervă, Groq (modele deschise cu imagini), doar când Gemini și Claude au căzut amândouă. Merge pe toate versiunile aplicației. Testul de după publicare compară și Groq separat.
+
 ## 2.9.4 (250)
 
 Din ideile raportului săptămânal #140:

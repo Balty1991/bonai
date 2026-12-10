@@ -389,6 +389,9 @@ async function flashModels(apiKey: string): Promise<string[]> {
     // Lite întâi: pe bonurile de test citește la fel de corect, în 2–4 s, și are cotă mai largă.
     // Flash-urile mari rămân rezervă (aveau 429/503 și 16–30 s).
     const models = Array.from(new Set([...found.filter((name) => name.includes("lite")).slice(0, 1), ...found.filter((name) => !name.includes("lite")).slice(0, 2)]));
+    // Când generația nouă e supraîncărcată (503 pe toate), un Lite din generația dinainte are de obicei loc: altă capacitate.
+    const older = found.find((name) => name.includes("lite") && models.length > 0 && version(name) < version(models[0]));
+    if (older) models.push(older);
     flashModelCache = { at: Date.now(), models: models.length ? models : FLASH_MODELS };
   } catch (error) {
     console.warn("gemini model list", error instanceof Error ? error.message : "unknown");
@@ -1464,7 +1467,12 @@ async function readReceiptWithGemini(apiKey: string, images: ReceiptImage[], cat
         lastDetail = await apiResponse.text();
         trail.push(`${model}/${structured ? "s" : "p"}:${apiResponse.status}@${took()}`);
         if (isInvalidKey(lastDetail)) throw new GuideCallError("INVALID_API_KEY", apiResponse.status);
-        // 429/503: modelul e plin sau ocupat; trecem imediat la următorul, fără așteptare.
+        // 503 („supraîncărcat”) trece des în una-două secunde: o singură reîncercare scurtă, dacă e timp.
+        if (apiResponse.status === 503 && attempt === 0 && deadline - Date.now() > 20_000) {
+          await new Promise((resolve) => setTimeout(resolve, 1_500));
+          continue;
+        }
+        // 429/503 după reîncercare: modelul e plin sau ocupat; trecem la următorul.
         // 400 cu schemă: aceeași cerere fără schemă, pe același model.
         retry = apiResponse.status === 400;
         break;
@@ -1562,7 +1570,7 @@ async function readReceiptWithClaude(apiKey: string, images: ReceiptImage[], cat
 }
 
 /**
- * Groq (modele deschise, ex. Llama 4) — doar pentru comparația din test. Modelul cu imagini
+ * Groq (modele deschise, ex. Llama 4): ultima rezervă când Gemini și Claude cad, și comparația din test. Modelul cu imagini
  * se alege din lista Groq, după nume; răspunsul e JSON în forma cerută în text.
  */
 async function readReceiptWithGroq(apiKey: string, images: ReceiptImage[], categories: string[]): Promise<ScannedReceipt & { model: string; trail: string }> {
@@ -1765,7 +1773,7 @@ export const readReceipt = onRequest(
       const wanted = body.provider === "claude" || body.provider === "gemini" ? body.provider : process.env.RECEIPT_PROVIDER === "claude" ? "claude-first" : "gemini-first";
       const order: Array<"gemini" | "claude"> = wanted === "claude" ? ["claude"] : wanted === "gemini" ? ["gemini"] : wanted === "claude-first" ? ["claude", "gemini"] : ["gemini", "claude"];
       const usable = order.filter((name) => (name === "gemini" ? geminiKey : claudeKey));
-      if (!usable.length) {
+      if (!usable.length && !sanitizeKey(groqApiKey.value() || "")) {
         response.status(503).json({ error: "Scanarea nu este configurată.", code: "receipt_key" });
         return;
       }
@@ -1884,8 +1892,30 @@ export const readReceipt = onRequest(
         }
         throw new GuideCallError(failures.join(" || "), lastError?.status ?? 502);
       };
+      // Ultima rezervă: Groq (modele deschise cu imagini), doar când Gemini și Claude au căzut amândouă
+      // (de ex. Gemini supraîncărcat și Claude fără credit). Nu pornește când una dintre ele răspunde.
+      const readWithFallback = async () => {
+        try {
+          return await readWith();
+        } catch (error) {
+          const groqKey = sanitizeKey(groqApiKey.value() || "");
+          if (!groqKey || body.provider) throw error;
+          const first = error instanceof GuideCallError ? error : new GuideCallError("unknown", 500);
+          const groqStartedAt = Date.now();
+          logProviderEvent("provider_started", { provider: "groq", mode: "last_resort", image_count: images.length });
+          try {
+            const receipt = await readReceiptWithGroq(groqKey, images, categories);
+            logProviderEvent("provider_winner", { provider: "groq", model: receipt.model, mode: "last_resort", image_count: images.length, provider_ms: Date.now() - groqStartedAt, request_ms: Date.now() - startedAt });
+            return receipt;
+          } catch (groqError) {
+            const second = groqError instanceof GuideCallError ? groqError : new GuideCallError("unknown", 500);
+            logProviderEvent("provider_result", { provider: "groq", outcome: "error", status: second.status, mode: "last_resort", provider_ms: Date.now() - groqStartedAt, image_count: images.length });
+            throw new GuideCallError(`${first.message.slice(0, 120)} || groq ${second.message.slice(0, 80)}`, first.status);
+          }
+        }
+      };
       try {
-        const receipt = await readWith();
+        const receipt = await readWithFallback();
         if (!receipt.isReceipt) {
           response.status(422).json({ error: "Nu am găsit un bon în poză. Încearcă o poză mai de aproape, cu tot bonul în cadru.", code: "not_receipt" });
           return;
