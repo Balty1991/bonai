@@ -202,6 +202,18 @@ export const en: Record<string, string> = {
 
   // Acțiuni
   "Adaugă": "Add",
+  "DE PLĂTIT ÎN 7 ZILE": "DUE IN THE NEXT 7 DAYS",
+  "Toate plățile": "All payments",
+  "o zi": "one day",
+  "până la salariul din {date} · încă {days}": "until payday on {date} · {days} to go",
+  "încă {days} până la următorul venit": "{days} until your next income",
+  "POȚI CHELTUI AZI": "YOU CAN SPEND TODAY",
+  "Setează venitul în Plan": "Set your income in Plan",
+  "Adaugă cheltuială": "Add expense",
+  "Adaugă venit": "Add income",
+  "ULTIMELE MIȘCĂRI": "LATEST MOVEMENTS",
+  "Vezi tot": "See all",
+  "Nicio mișcare încă. Scanează un bon sau notează o cheltuială: ultimele trei apar aici.": "No movements yet. Scan a receipt or note an expense: the latest three show up here.",
   "Adaugă mișcare": "Add movement",
   "Adaugă bon": "Add receipt",
   "Adăugat din catalog": "Added from the catalog",
