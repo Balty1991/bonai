@@ -112,6 +112,30 @@ describe("plafonul de !important", () => {
   });
 });
 
+describe("fonturile retrase (Runda 3)", () => {
+  it("nicio foaie nu mai foloseste fonturile vechi si nu se mai incarca", () => {
+    const root = fileURLToPath(new URL("..", import.meta.url));
+    const walk = (dir: string, out: string[] = []): string[] => {
+      for (const name of readdirSync(dir)) {
+        const full = join(dir, name);
+        if (statSync(full).isDirectory()) walk(full, out);
+        else out.push(full);
+      }
+      return out;
+    };
+    const cssFiles = walk(root).filter((file) => file.endsWith(".css"));
+    for (const file of cssFiles) {
+      const content = readFileSync(file, "utf8");
+      expect(content, file).not.toContain("Fraunces");
+      expect(content, file).not.toContain("IBM Plex");
+    }
+    const fonts = read("fonts-local.css");
+    expect(fonts).toContain("Space Grotesk");
+    expect(fonts).toContain("Inter");
+    expect(fonts).not.toContain("@font-face {\n  font-family: \"IBM");
+  });
+});
+
 describe("ecranul Astăzi", () => {
   const css = read("today.css");
 

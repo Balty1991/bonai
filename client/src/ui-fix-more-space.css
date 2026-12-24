@@ -63,10 +63,10 @@ html body .os-shell .bf-utilities-workspace {
   );
 }
 
-/* Cifrele de bani sunt același Fraunces ca suma de pe Astăzi. Rândurile stau într-o foaie, cu linia doar sub text. */
+/* Cifrele de bani sunt același Space Grotesk ca suma de pe Astăzi. Rândurile stau într-o foaie, cu linia doar sub text. */
 html body .os-shell .bf-today-activity-list strong,
 html body .os-shell .bf-obligation-entry strong {
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--bonai-font-display);
   font-weight: 560;
   font-size: 16px;
   letter-spacing: -0.03em;

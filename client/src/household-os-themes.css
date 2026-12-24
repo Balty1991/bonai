@@ -70,13 +70,13 @@ html.theme-dark {
 }
 
 .os-shell .bf-theme-picker {
-  font-family: "IBM Plex Sans", sans-serif !important;
+  font-family: var(--bonai-font-body) !important;
   border-color: var(--os-line) !important;
   background: var(--os-surface) !important;
   color: var(--os-fg) !important;
 }
 .os-shell .bf-theme-picker h2 {
-  font-family: Fraunces, Georgia, serif !important;
+  font-family: var(--bonai-font-display) !important;
   font-weight: 560 !important;
 }
 .os-shell .bf-theme-apply {
@@ -204,7 +204,7 @@ html.theme-white .os-shell .bf-today-workspace > header h1,
 html.theme-white .os-shell .bf-plan-studio-header h1,
 html.theme-white .os-shell .bf-movements-header h1 {
   color: #1a2420 !important;
-  font-family: Fraunces, Georgia, serif !important;
+  font-family: var(--bonai-font-display) !important;
   font-size: clamp(1.5rem, 6vw, 1.9rem) !important;
   font-weight: 560 !important;
   letter-spacing: -0.03em !important;

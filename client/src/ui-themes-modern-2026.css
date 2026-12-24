@@ -29,7 +29,7 @@ padding-bottom:calc(88px + env(safe-area-inset-bottom,0px) + 24px)!important;
 scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px) + 24px)}
 @media (max-width:640px){
 :is(html.theme-white,html.theme-dark,html.theme-navy) body .bf-app .bf-plan-workspace h1,:is(html.theme-white,html.theme-dark,html.theme-navy) body .bf-app .bf-plan-workspace h2,:is(html.theme-white,html.theme-dark,html.theme-navy) body .bf-app .bf-movements-header h1,:is(html.theme-white,html.theme-dark,html.theme-navy) body .bf-app .bf-today-workspace>header h1{
-font-family:"IBM Plex Sans", system-ui,sans-serif!important;font-weight:600!important;
+font-family:var(--bonai-font-body) !important;font-weight:600!important;
 font-size:clamp(1.12rem,4.6vw,1.38rem)!important;letter-spacing:-.02em!important}
 }
 /* Paletele white/dark/aurora/navy/cyber stau în tokens.css, încărcat imediat după. */

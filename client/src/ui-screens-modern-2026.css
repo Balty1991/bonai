@@ -92,7 +92,7 @@ html body .os-shell .bf-allocation-list {
 
 html body .bf-app .bf-plan-sheet-heading h2,
 html body .bf-app .bf-plan-sheet-heading h3 {
-  font-family: "IBM Plex Sans", system-ui, sans-serif !important;
+  font-family: var(--bonai-font-body) !important;
   font-weight: 600;
   line-height: 1.25 !important;
 }
@@ -320,7 +320,7 @@ html body .bf-empty-state h2,
 html body .bf-empty-state h3,
 html body .bf-allocation-empty h2,
 html body .bf-allocation-empty h3 {
-  font-family: "IBM Plex Sans", system-ui, sans-serif !important;
+  font-family: var(--bonai-font-body) !important;
   font-weight: 600;
   font-size: 1.15rem !important;
   line-height: 1.3 !important;
@@ -364,7 +364,7 @@ html body .bf-app .bf-utilities-workspace h1,
 html body .bf-app .bf-settings h1,
 html body .bf-app .bf-sync h1,
 html body .bf-app .bf-sync h2 {
-    font-family: "IBM Plex Sans", system-ui, sans-serif !important;
+    font-family: var(--bonai-font-body) !important;
     font-weight: 600;
     font-size: clamp(1.12rem, 4.6vw, 1.38rem) !important;
     letter-spacing: -0.02em !important;

@@ -6,9 +6,9 @@
   color: var(--os-fg, var(--cf-ink, #12201b));
   box-shadow: 0 0 0 1px var(--os-line, var(--cf-line, #c9d2cc));
 }
-.bf-receipts-split span { color: var(--os-muted, var(--cf-muted, #5d7166)); font: 600 10px/1.3 "IBM Plex Sans", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
-.bf-receipts-split strong { color: var(--os-fg, var(--cf-ink, #12201b)); font: 750 20px/1.1 "IBM Plex Sans", sans-serif; }
-.bf-receipts-split small { color: var(--os-muted, var(--cf-muted, #5d7166)); font: 600 11px/1.4 "IBM Plex Sans", sans-serif; }
+.bf-receipts-split span { color: var(--os-muted, var(--cf-muted, #5d7166)); font: 600 10px/1.3 "Inter", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+.bf-receipts-split strong { color: var(--os-fg, var(--cf-ink, #12201b)); font: 750 20px/1.1 "Inter", sans-serif; }
+.bf-receipts-split small { color: var(--os-muted, var(--cf-muted, #5d7166)); font: 600 11px/1.4 "Inter", sans-serif; }
 .bf-receipts-bar { display: flex; height: 10px; overflow: hidden; border-radius: 99px; background: var(--os-bg, var(--cf-surface, #fff)); }
 .bf-receipts-bar i { display: block; height: 100%; }
 .bf-receipts-bar .is-food { background: #2f8a64; }
@@ -22,15 +22,15 @@
   box-shadow: 0 0 0 1px var(--os-line, var(--cf-line, #c9d2cc));
   list-style: none;
 }
-.bf-receipts-cats b { display: block; color: var(--os-fg, var(--cf-ink, #12201b)); font: 750 13px/1.3 "IBM Plex Sans", sans-serif; }
-.bf-receipts-cats em { color: var(--os-muted, var(--cf-muted, #5d7166)); font: 600 10px/1.3 "IBM Plex Sans", sans-serif; font-style: normal; }
+.bf-receipts-cats b { display: block; color: var(--os-fg, var(--cf-ink, #12201b)); font: 750 13px/1.3 "Inter", sans-serif; }
+.bf-receipts-cats em { color: var(--os-muted, var(--cf-muted, #5d7166)); font: 600 10px/1.3 "Inter", sans-serif; font-style: normal; }
 .bf-cat-meter { display: block; height: 6px; margin-top: 6px; border-radius: 99px; background: color-mix(in srgb, var(--os-line, #c9d2cc) 70%, transparent); overflow: hidden; }
 .bf-cat-meter i { display: block; height: 100%; background: #2f8a64; }
 .bf-receipts-search { display: grid; gap: 8px; }
 .bf-receipts-search input {
   width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px;
   background: #ffffff; color: #12201b;
-  box-shadow: 0 0 0 1px #b7c4be; font: 600 14px "IBM Plex Sans", sans-serif;
+  box-shadow: 0 0 0 1px #b7c4be; font: 600 14px "Inter", sans-serif;
 }
 html.dark .bf-receipts-search input {
   background: var(--os-surface-2, #1a1c1f); color: var(--os-fg, #eceff3);
@@ -44,9 +44,9 @@ html.dark .bf-receipts-search input {
   background: #ffffff; color: #12201b;
   box-shadow: 0 0 0 1px #b7c4be;
 }
-.bf-receipts-products button b { display: block; overflow-wrap: break-word; font: 750 13px "IBM Plex Sans", sans-serif; }
-.bf-receipts-products button small { display: block; color: #3a4a44; font: 600 10px "IBM Plex Sans", sans-serif; }
-.bf-receipts-products button strong { color: #12201b; font: 750 13px "IBM Plex Sans", sans-serif; }
+.bf-receipts-products button b { display: block; overflow-wrap: break-word; font: 750 13px "Inter", sans-serif; }
+.bf-receipts-products button small { display: block; color: #3a4a44; font: 600 10px "Inter", sans-serif; }
+.bf-receipts-products button strong { color: #12201b; font: 750 13px "Inter", sans-serif; }
 .bf-receipts-products button.is-on {
   background: #143c36; color: #f4f7f4; box-shadow: 0 0 0 1px #0f2f2a;
 }
@@ -59,13 +59,13 @@ html.dark .bf-receipts-search input {
 .bf-period-chips button {
   appearance: none; border: 1px solid #b7c4be; border-radius: 999px;
   min-height: 40px; padding: 8px 12px; cursor: pointer;
-  background: #ffffff; color: #12201b; font: 600 12px "IBM Plex Sans", sans-serif;
+  background: #ffffff; color: #12201b; font: 600 12px "Inter", sans-serif;
 }
 .bf-period-chips button.is-on { background: #143c36; color: #f4f7f4; border-color: #0f2f2a; }
 .bf-receipts-verdict {
   margin: 0; padding: 12px 14px; border-radius:12px;
   background: #143c36; color: #f4f7f4;
-  font: 600 14px/1.45 "IBM Plex Sans", sans-serif;
+  font: 600 14px/1.45 "Inter", sans-serif;
 }
 .bf-spend-chart-wrap { display: grid; gap: 8px; }
 .bf-spend-chart {
@@ -76,8 +76,8 @@ html.dark .bf-receipts-search input {
   box-shadow: 0 0 0 1px var(--os-line, var(--cf-line, #c9d2cc));
 }
 .bf-spend-col { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 4px; min-height: 132px; }
-.bf-spend-col small { color: var(--os-fg, var(--cf-ink, #12201b)); font: 600 9px/1 "IBM Plex Sans", sans-serif; text-align: center; }
-.bf-spend-col em { color: var(--os-muted, var(--cf-muted, #5d7166)); font: 600 9px/1.2 "IBM Plex Sans", sans-serif; font-style: normal; text-align: center; }
+.bf-spend-col small { color: var(--os-fg, var(--cf-ink, #12201b)); font: 600 9px/1 "Inter", sans-serif; text-align: center; }
+.bf-spend-col em { color: var(--os-muted, var(--cf-muted, #5d7166)); font: 600 9px/1.2 "Inter", sans-serif; font-style: normal; text-align: center; }
 .bf-spend-stack {
   display: flex; flex-direction: column-reverse; width: 100%; max-width: 28px;
   border-radius:12px 12px 4px 4px; overflow: hidden; align-self: end;
@@ -91,7 +91,7 @@ html.dark .bf-receipts-search input {
 .bf-catalog-starters button {
   appearance: none; border: 0; border-radius: 999px; padding: 8px 12px; min-height: 40px; cursor: pointer;
   background: var(--os-surface-2, var(--cf-surface-alt)); color: var(--os-fg, var(--cf-ink));
-  box-shadow: 0 0 0 1px var(--os-line, var(--cf-line)); font: 600 12px "IBM Plex Sans", sans-serif;
+  box-shadow: 0 0 0 1px var(--os-line, var(--cf-line)); font: 600 12px "Inter", sans-serif;
 }
 .bf-catalog-panel .bf-receipts-search input { min-height: 52px; font-size:15px; }
 .sr-only {
@@ -130,12 +130,12 @@ html.dark .bf-catalog-basket {
 }
 .bf-catalog-basket-head .bf-kicker { margin: 0; }
 .bf-catalog-basket-head strong {
-  font: 750 15px/1.2 "IBM Plex Sans", sans-serif;
+  font: 750 15px/1.2 "Inter", sans-serif;
   color: var(--os-fg, var(--cf-ink, #12201b));
 }
 .bf-catalog-basket-head span {
   color: var(--os-muted, var(--cf-muted, #5d7166));
-  font: 600 12px/1.2 "IBM Plex Sans", sans-serif;
+  font: 600 12px/1.2 "Inter", sans-serif;
 }
 .bf-form-grid {
   display: grid;
@@ -151,7 +151,7 @@ html.dark .bf-catalog-basket {
   gap: 6px;
   margin: 0;
   color: var(--os-muted, var(--cf-muted, #5d7166));
-  font: 600 11px/1.2 "IBM Plex Sans", sans-serif;
+  font: 600 11px/1.2 "Inter", sans-serif;
   letter-spacing: .02em;
 }
 .bf-field span { color: inherit; }
@@ -168,7 +168,7 @@ html.dark .bf-catalog-basket {
   background: #ffffff;
   color: #12201b;
   box-shadow: 0 0 0 1px #b7c4be;
-  font: 600 15px/1.2 "IBM Plex Sans", sans-serif;
+  font: 600 15px/1.2 "Inter", sans-serif;
 }
 html.dark .bf-field input,
 html.dark .bf-field select,
@@ -202,16 +202,16 @@ html.dark .bf-catalog-lines li {
 .bf-catalog-lines b {
   display: block;
   overflow-wrap: break-word;
-  font: 750 13px/1.3 "IBM Plex Sans", sans-serif;
+  font: 750 13px/1.3 "Inter", sans-serif;
   color: var(--os-fg, #12201b);
 }
 .bf-catalog-lines small {
   display: block;
   color: var(--os-muted, #5d7166);
-  font: 600 11px/1.3 "IBM Plex Sans", sans-serif;
+  font: 600 11px/1.3 "Inter", sans-serif;
 }
 .bf-catalog-lines strong {
-  font: 750 13px/1 "IBM Plex Sans", sans-serif;
+  font: 750 13px/1 "Inter", sans-serif;
   color: var(--os-fg, #12201b);
 }
 .bf-catalog-lines button {
@@ -251,7 +251,7 @@ html.dark .bf-catalog-lines li {
 }
 .bf-catalog-picked small {
   color: var(--os-muted, #5d7166);
-  font: 600 12px/1.3 "IBM Plex Sans", sans-serif;
+  font: 600 12px/1.3 "Inter", sans-serif;
 }
 .bf-receipts-hits {
   display: grid;
@@ -272,12 +272,12 @@ html.dark .bf-catalog-lines li {
   background: var(--os-surface-2, #fff);
   color: var(--os-fg, #12201b);
   box-shadow: 0 0 0 1px var(--os-line, #c9d2cc);
-  font: 600 14px/1.3 "IBM Plex Sans", sans-serif;
+  font: 600 14px/1.3 "Inter", sans-serif;
 }
 .bf-receipts-hits button small {
   display: block;
   color: var(--os-muted, #5d7166);
-  font: 600 11px/1.3 "IBM Plex Sans", sans-serif;
+  font: 600 11px/1.3 "Inter", sans-serif;
 }
 .bf-receipts-hits .bf-link-button {
   display: block;

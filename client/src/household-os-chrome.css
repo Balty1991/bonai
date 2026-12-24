@@ -19,7 +19,7 @@
   --os-out: var(--cf-danger, #b93d36);
   color: var(--os-fg);
   background: var(--os-bg);
-  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--bonai-font-body);
 }
 html.dark .os-shell.bf-app {
   --os-bg: var(--cf-bg, #07090c);
@@ -157,7 +157,7 @@ html.capacitor-android {
 
 .os-brand-copy b {
   color: var(--os-fg);
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--bonai-font-display);
   font-size:17px;
   font-weight: 560;
   letter-spacing: -.03em;
@@ -166,7 +166,7 @@ html.capacitor-android {
 
 .os-brand-copy i {
   color: var(--os-mint);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
   font-size: 12px;
   font-style: normal;
   font-weight: 500 !important;
@@ -246,7 +246,7 @@ html.capacitor-android {
   color: var(--os-muted) !important;
   background: var(--os-surface-2) !important;
   box-shadow: 0 0 0 1px var(--os-line);
-  font-family: "IBM Plex Sans", sans-serif !important;
+  font-family: var(--bonai-font-body) !important;
   font-size:12px;
   font-weight: 600;
   letter-spacing: .06em;
@@ -268,7 +268,7 @@ html.capacitor-android {
   z-index: 1;
   margin: 32px 0 0 !important;
   color: var(--os-muted);
-  font-family: "IBM Plex Sans", sans-serif !important;
+  font-family: var(--bonai-font-body) !important;
   font-size:12px;
   font-weight: 500 !important;
   letter-spacing: .06em !important;
@@ -284,7 +284,7 @@ html.capacitor-android {
   gap: 12px !important;
   margin: 8px 0 0 !important;
   color: var(--os-fg) !important;
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--bonai-font-display);
   font-size: clamp(48px, 14vw, 72px);
   font-weight: 560;
   letter-spacing: -.04em;
@@ -295,7 +295,7 @@ html.capacitor-android {
 
 .os-amount small {
   color: var(--os-muted) !important;
-  font-family: "IBM Plex Sans", sans-serif !important;
+  font-family: var(--bonai-font-body) !important;
   font-size: 17px !important;
   font-weight: 500 !important;
   letter-spacing: .04em !important;
@@ -330,7 +330,7 @@ html.capacitor-android {
   color: var(--os-fg);
   background: color-mix(in srgb, var(--os-bg) 40%, transparent);
   box-shadow: 0 0 0 1px var(--os-line);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
   font-size: 14px;
   font-weight: 500;
 }
@@ -395,13 +395,13 @@ html.capacitor-android {
 .bf-calm-tick.major { stroke: var(--os-muted); stroke-width: 1.2; }
 .bf-calm-score {
   fill: var(--os-fg);
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--bonai-font-display);
   font-size: 22px;
   font-weight: 560;
 }
 .bf-calm-label {
   fill: var(--os-muted);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
   /* Unități SVG (desenul are 100 de unități): 8,2 ≈ 12 px pe ecran, în interiorul arcului. */
   font-size: 8.2px;
   font-weight: 500;
@@ -428,7 +428,7 @@ html.capacitor-android {
   background: color-mix(in srgb, var(--os-surface) 95%, transparent);
   box-shadow: 0 0 0 1px var(--os-line);
   backdrop-filter: blur(16px);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0;
@@ -505,7 +505,7 @@ html.capacitor-android {
   color: var(--os-muted);
   background: transparent;
   box-shadow: none;
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
   font-size:12px;
   font-weight: 600;
   letter-spacing: 0;
@@ -695,7 +695,7 @@ html.bf-high-contrast .bf-command-search input:focus-visible,
   -webkit-appearance: none !important;
   color: var(--os-fg, var(--cf-ink)) !important;
   caret-color: var(--os-mint, var(--cf-primary)) !important;
-  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif !important;
+  font-family: var(--bonai-font-body) !important;
   font-size: 15px !important;
   font-weight: 500 !important;
   line-height: 48px !important;
@@ -733,7 +733,7 @@ html body .bf-command-search input::placeholder {
   color: var(--os-fg);
   background: var(--os-surface, #f7f8f6);
   box-shadow: 0 0 0 1px var(--os-line), 0 24px 60px rgba(0, 0, 0, .35);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
 }
 
 @media (max-width: 760px) {
@@ -758,7 +758,7 @@ html body .bf-command-search input::placeholder {
 
 .os-shell .ai-companion-head h2 {
   color: var(--os-fg);
-  font-family: Fraunces, Georgia, serif !important;
+  font-family: var(--bonai-font-display) !important;
   font-size: 22px !important;
   font-weight: 560;
   letter-spacing: -.03em !important;
@@ -779,7 +779,7 @@ html body .bf-command-search input::placeholder {
   background: var(--os-surface-2);
   border-radius: 12px;
 }
-.os-shell .ai-quota p { color: var(--os-muted); font-family: "IBM Plex Sans", sans-serif; font-weight: 500; }
+.os-shell .ai-quota p { color: var(--os-muted); font-family: var(--bonai-font-body); font-weight: 500; }
 .os-shell .ai-quota-track { background: color-mix(in srgb, var(--os-fg) 10%, transparent); }
 .os-shell .ai-quota-track i { background: var(--os-mint); }
 .os-shell .ai-quota.is-low,
@@ -815,7 +815,7 @@ html:not(.dark) .os-shell .ai-chat-row.user .ai-chat-bubble {
   color: var(--os-fg) !important;
   background: var(--os-surface-2) !important;
   box-shadow: 0 0 0 1px var(--os-line) !important;
-  font-family: "IBM Plex Sans", sans-serif !important;
+  font-family: var(--bonai-font-body) !important;
   font-size: 12px !important;
   font-weight: 600 !important;
 }
@@ -832,13 +832,13 @@ html:not(.dark) .os-shell .ai-chat-row.user .ai-chat-bubble {
   color: var(--os-fg);
   background: var(--os-surface-2);
   box-shadow: 0 0 0 1px var(--os-line);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
   font-size: 12px;
   font-weight: 500;
 }
 
 .os-shell .ai-chat-input { border-top: 1px solid var(--os-line); }
-.os-shell .ai-chat-input label { color: var(--os-muted); font-family: "IBM Plex Sans", sans-serif; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.os-shell .ai-chat-input label { color: var(--os-muted); font-family: var(--bonai-font-body); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .os-shell .ai-natural-form input,
 .os-shell .ai-chat-input input {
   border: 0;
@@ -846,7 +846,7 @@ html:not(.dark) .os-shell .ai-chat-row.user .ai-chat-bubble {
   color: var(--os-fg);
   background: var(--os-bg);
   box-shadow: 0 0 0 1px var(--os-line);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
   font-size: 14px !important;
 }
 .os-shell .ai-natural-form input:focus,
@@ -943,12 +943,12 @@ body .bf-command-palette {
   background: var(--os-surface, #f7f8f6);
   border: 1px solid var(--os-line);
   box-shadow:var(--bf-shadow-raise);
-  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--bonai-font-body);
 }
 
 body .bf-command-palette h2 {
   color: var(--os-fg);
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--bonai-font-display);
   font-weight: 560;
   letter-spacing: -.03em;
 }
@@ -988,7 +988,7 @@ body .bf-command-list button.is-primary {
 
 body .bf-command-list button b {
   color: var(--os-fg);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -.01em;
@@ -1061,7 +1061,7 @@ body .bf-command-palette .bf-icon-button,
   color: var(--os-mint-fg, #04140e);
   background: var(--os-mint, var(--cf-primary));
   box-shadow: none;
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
   font-size: 15px;
   font-weight: 600;
   transform: none;
@@ -1069,7 +1069,7 @@ body .bf-command-palette .bf-icon-button,
 
 .os-shell .bf-field > span {
   color: var(--os-muted);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
   font-size:12px;
   font-weight: 600;
   letter-spacing: .06em;
@@ -1084,7 +1084,7 @@ body .bf-command-palette .bf-icon-button,
   color: var(--os-fg);
   background: var(--os-bg);
   box-shadow: none;
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
   font-size: 15px;
   font-weight: 500;
   appearance: none !important;
@@ -1113,7 +1113,7 @@ body .bf-command-palette .bf-icon-button,
 .os-shell .bf-modal h2,
 .os-shell .bf-quick-entry-panel h2 {
   color: var(--os-fg);
-  font-family: Fraunces, Georgia, serif !important;
+  font-family: var(--bonai-font-display) !important;
   font-weight: 560;
 }
 
@@ -1316,7 +1316,7 @@ html.dark .bf-onboarding.bf-first-run {
 
 .os-shell .bf-guide-hero {
   color: #f4f7f4;
-  background: #143c36;
+  background: var(--bonai-primary);
 }
 .os-shell .bf-guide-hero .bf-kicker {
   color: #c5ddd4;
@@ -1393,7 +1393,7 @@ html.dark .bf-onboarding.bf-first-run {
   border-radius: 12px !important;
   color: var(--cf-ink, #1a322a) !important;
   background: color-mix(in srgb, var(--cf-surface, #fffefa) 88%, transparent) !important;
-  font-family: "IBM Plex Sans", sans-serif !important;
+  font-family: var(--bonai-font-body) !important;
   font-size:14px !important;
   font-weight: 600 !important;
   pointer-events: auto !important;
@@ -1415,7 +1415,7 @@ html.dark .bf-onboarding.bf-first-run {
 .bf-setup h2 {
   margin: 6px 0 0 !important;
   color: var(--lu-ink, var(--cf-ink, #0c1612)) !important;
-  font-family: "IBM Plex Sans", Georgia, serif !important;
+  font-family: var(--bonai-font-body) !important;
   font-size: 28px !important;
   font-weight: 560 !important;
   line-height: 1.15 !important;
@@ -1473,7 +1473,7 @@ html.dark .bf-onboarding.bf-first-run {
   border-radius: 12px !important;
   color: var(--cf-ink, #1a322a) !important;
   background: color-mix(in srgb, var(--cf-surface, #fffefa) 88%, transparent) !important;
-  font-family: "IBM Plex Sans", sans-serif !important;
+  font-family: var(--bonai-font-body) !important;
   font-size:14px !important;
   font-weight: 600 !important;
   pointer-events: auto !important;
@@ -1643,7 +1643,7 @@ html[data-simple-mode="1"] .os-dock button {
   border-radius: 12px;
   color: var(--os-fg, inherit);
   background: color-mix(in srgb, var(--os-surface, #fff) 80%, transparent);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
   font-size: 14px;
   font-weight: 600;
 }
@@ -1661,9 +1661,9 @@ html[data-simple-mode="1"] .os-dock button {
 .bf-first-run-demo small { display: block; margin-top: 2px; color: var(--cf-muted); font-size: 13px; line-height: 1.4; }
 
 .bf-year-cta{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-radius:20px;background:linear-gradient(135deg,#0b3a30,#1d7a5f);color:#fff;text-align:left}
-.bf-year-cta b{display:block;font:600 18px/1.2 Fraunces,Georgia,serif}
+.bf-year-cta b{display:block;font:600 18px/1.2 "Space Grotesk",Georgia,serif}
 .bf-year-cta small{display:block;color:rgba(255,255,255,0.82);font-size:13px}
-.bf-year-cta > span:first-child{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,0.16);font:600 15px Fraunces,Georgia,serif}
+.bf-year-cta > span:first-child{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,0.16);font:600 15px "Space Grotesk",Georgia,serif}
 .bf-year-cta-wrap{position:relative}
 .bf-year-cta-wrap > .bf-year-cta-close{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,0.16);color:#fff}
 

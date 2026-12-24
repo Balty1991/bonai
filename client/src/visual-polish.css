@@ -209,7 +209,7 @@
   min-height: var(--bf-chrome-btn-h, 48px) !important;
   padding: 0 18px !important;
   border-radius: var(--bf-chrome-radius, 16px) !important;
-  font-family: var(--font-ui, "IBM Plex Sans", sans-serif) !important;
+  font-family: var(--bonai-font-body) !important;
   font-size:14px !important;
   font-weight: 680 !important;
   letter-spacing: -.015em !important;

@@ -57,7 +57,7 @@ html.theme-navy {
 .os-shell .os-hero .os-kicker-lg {
   margin: 0;
   color: var(--lu-muted, var(--os-muted, #4a5852));
-  font: 600 11px/1.2 "IBM Plex Sans", system-ui, sans-serif;
+  font: 600 11px/1.2 "Inter", system-ui, sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -66,7 +66,7 @@ html.theme-navy {
   align-items: baseline;
   gap: 8px;
   margin: 0;
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--bonai-font-display);
   font-weight: 560;
   font-size: clamp(2.4rem, 9vw, 3.4rem);
   letter-spacing: -0.04em;
@@ -74,7 +74,7 @@ html.theme-navy {
   color: var(--lu-ink, var(--os-fg, #0c1612));
 }
 .os-shell .os-hero .os-amount small {
-  font: 600 0.9rem/1 "IBM Plex Sans", system-ui, sans-serif;
+  font: 600 0.9rem/1 "Inter", system-ui, sans-serif;
   letter-spacing: 0.08em;
   color: var(--lu-muted, var(--os-muted, #4a5852));
 }
@@ -83,7 +83,7 @@ html.theme-navy {
   margin: 0;
   max-width: 36ch;
   color: var(--lu-muted, var(--os-muted, #4a5852));
-  font: 500 13px/1.45 "IBM Plex Sans", system-ui, sans-serif;
+  font: 500 13px/1.45 "Inter", system-ui, sans-serif;
 }
 .os-shell .os-hero .os-next-line {
   color: var(--lu-ink, var(--os-fg, #0c1612));
@@ -137,7 +137,7 @@ html.theme-navy {
   border: 0;
 }
 .os-shell .os-dock button {
-  font: 600 10px/1.1 "IBM Plex Sans", system-ui, sans-serif;
+  font: 600 10px/1.1 "Inter", system-ui, sans-serif;
 }
 .os-shell .os-dock button.is-on {
   color: var(--lu-accent-fg, #fff);
@@ -171,7 +171,7 @@ html.theme-navy .os-shell .os-dock button.is-on {
 }
 .bf-theme-option em {
   display: block;
-  font: 600 9px/1 "IBM Plex Sans", system-ui, sans-serif;
+  font: 600 9px/1 "Inter", system-ui, sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--lu-muted, #6d7f75);
@@ -218,11 +218,11 @@ html.theme-navy .os-shell .os-dock button.is-on {
   color: var(--lu-accent, #143c36);
 }
 .bf-first-run-intents button b {
-  font: 600 15px/1.25 "IBM Plex Sans", Fraunces, Georgia, serif;
+  font: 600 15px/1.25 "Inter", "Space Grotesk", "Inter", sans-serif;
 }
 .bf-first-run-intents button small {
   color: var(--lu-muted, #5d7283);
-  font: 500 12px/1.4 "IBM Plex Sans", system-ui, sans-serif;
+  font: 500 12px/1.4 "Inter", system-ui, sans-serif;
 }
 .bf-first-run-intents button:hover,
 .bf-first-run-intents button:focus-visible {
@@ -258,7 +258,7 @@ html.theme-navy .os-shell .os-dock button.is-on {
 }
 .bf-upcoming-hero h1 {
   margin: 4px 0 0;
-  font: 560 clamp(1.6rem, 6vw, 2rem)/1.1 "IBM Plex Sans", Fraunces, Georgia, serif;
+  font: 560 clamp(1.6rem, 6vw, 2rem)/1.1 "Inter", "Space Grotesk", "Inter", sans-serif;
   letter-spacing: -0.03em;
 }
 .bf-upcoming-hero h1 em {
@@ -302,7 +302,7 @@ html.theme-navy .os-shell .os-dock button.is-on {
 }
 .bf-upcoming-item-main b {
   display: block;
-  font: 600 14px/1.25 "IBM Plex Sans", system-ui, sans-serif;
+  font: 600 14px/1.25 "Inter", system-ui, sans-serif;
 }
 .bf-upcoming-item-main small {
   display: block;
@@ -310,7 +310,7 @@ html.theme-navy .os-shell .os-dock button.is-on {
   font-size:12px;
 }
 .bf-upcoming-item-main strong {
-  font: 600 14px/1 "IBM Plex Sans", system-ui, sans-serif;
+  font: 600 14px/1 "Inter", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 .bf-upcoming-actions {
@@ -325,7 +325,7 @@ html.theme-navy .os-shell .os-dock button.is-on {
   border: 1px solid var(--lu-line, #c9d2cc);
   background: transparent;
   color: inherit;
-  font: 600 12px "IBM Plex Sans", system-ui, sans-serif;
+  font: 600 12px "Inter", system-ui, sans-serif;
   cursor: pointer;
 }
 .bf-upcoming-actions button.pay {
@@ -350,7 +350,7 @@ html.theme-navy .os-shell .os-dock button.is-on {
 }
 .bf-opening-prompt h2 {
   margin: 0;
-  font: 560 1.15rem/1.2 "IBM Plex Sans", Fraunces, Georgia, serif;
+  font: 560 1.15rem/1.2 "Inter", "Space Grotesk", "Inter", sans-serif;
 }
 .bf-opening-prompt p {
   margin: 0;
@@ -406,7 +406,7 @@ html.theme-navy .os-shell .os-dock button.is-on {
   border: 1px solid var(--lu-line, #c9d2cc);
   background: var(--lu-accent, #143c36);
   color: var(--lu-accent-fg, #fff);
-  font: 600 12px "IBM Plex Sans", system-ui, sans-serif;
+  font: 600 12px "Inter", system-ui, sans-serif;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -544,10 +544,10 @@ html body .bf-settings-search input{flex:1;min-width:0;min-height:46px}
 .bf-obligations-workspace details[open] > summary:not(:has(svg))::after { margin-bottom: -4px; transform: rotate(-135deg); }
 
 /* D13: data zilei pe un rând, cu litere normale. */
-.os-hero-top .os-date-line { display: inline-block; white-space: nowrap; color: var(--cf-muted); font: 600 13px/1.2 "IBM Plex Sans", system-ui, sans-serif; font-variant: normal; letter-spacing: 0; text-transform: none; }
+.os-hero-top .os-date-line { display: inline-block; white-space: nowrap; color: var(--cf-muted); font: 600 13px/1.2 "Inter", system-ui, sans-serif; font-variant: normal; letter-spacing: 0; text-transform: none; }
 
 /* Politica Play pentru AI: „Semnalează răspunsul” discret, sub fiecare răspuns al ghidului. */
-.ai-chat-report { align-self: flex-start; min-height: 32px; margin: 2px 0 0 6px; padding: 0 6px; border: 0; background: transparent; color: var(--cf-muted); font: 600 12px/1 "IBM Plex Sans", system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
+.ai-chat-report { align-self: flex-start; min-height: 32px; margin: 2px 0 0 6px; padding: 0 6px; border: 0; background: transparent; color: var(--cf-muted); font: 600 12px/1 "Inter", system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
 .ai-chat-report:disabled { text-decoration: none; cursor: default; }
 
 /* Plicuri gol: butonul „Fă primul plic”, nu doar text (testul cu 30 de persoane). */
@@ -567,7 +567,7 @@ html body .bf-settings-search input{flex:1;min-width:0;min-height:46px}
   border-radius: 12px;
   background: var(--cf-primary-strong);
   color: var(--cf-on-forest);
-  font: 750 14px/1 "IBM Plex Sans", sans-serif;
+  font: 750 14px/1 "Inter", sans-serif;
   white-space: nowrap;
 }
 .bf-allocation-empty > .bf-primary svg {
@@ -588,7 +588,7 @@ html body .bf-settings-search input{flex:1;min-width:0;min-height:46px}
   border-radius: 12px;
   color: var(--cf-muted);
   background: var(--cf-surface-alt);
-  font: 750 12px/1 "IBM Plex Sans", sans-serif;
+  font: 750 12px/1 "Inter", sans-serif;
 }
 .bf-first-run-chrome .bf-first-run-language button.active {
   border-color: var(--cf-primary-strong);
@@ -603,7 +603,7 @@ html body .bf-settings-search input{flex:1;min-width:0;min-height:46px}
   align-items: center;
   gap: 8px;
   color: var(--cf-muted);
-  font: 600 12px/1.3 "IBM Plex Sans", sans-serif;
+  font: 600 12px/1.3 "Inter", sans-serif;
 }
 .bf-needs-variable-hint {
   display: block;

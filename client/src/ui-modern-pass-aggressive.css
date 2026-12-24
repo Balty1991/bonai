@@ -285,7 +285,7 @@ html body .os-shell .bf-plan-workspace h2,
 html body .os-shell .bf-plan-simulator h2,
 html body .os-shell .bf-movements-header h1,
 html body .os-shell .bf-analysis h2 {
-    font-family: "IBM Plex Sans", system-ui, sans-serif !important;
+    font-family: var(--bonai-font-body) !important;
     font-weight: 600 !important;
     font-size: clamp(1.12rem, 4.6vw, 1.38rem) !important;
     letter-spacing: -0.02em !important;

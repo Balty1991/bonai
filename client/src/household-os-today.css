@@ -11,7 +11,7 @@
   --os-ink: #f3f6f4;
   --os-muted: #9aa8a1;
   --os-warn: #ffb087;
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-family: var(--bonai-font-body);
 }
 
 html:not(.dark) .bf-today-workspace {
@@ -44,7 +44,7 @@ html.theme-navy .bf-today-workspace {
   padding: 0 18px;
   border: 0;
   border-radius: 999px;
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--bonai-font-body);
   font-size: 15px;
   font-weight: 600;
 }
@@ -107,7 +107,7 @@ html:not(.dark) .bf-os-decide {
 
 .bf-os-day b {
   margin-top: 4px;
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--bonai-font-display);
   font-size: 14px;
   font-weight: 560;
   letter-spacing: -0.03em;
@@ -185,7 +185,7 @@ html:not(.dark) .bf-os-decide {
 }
 
 .bf-os-source-list strong {
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--bonai-font-display);
   font-size: 1.15rem;
   font-weight: 560;
   font-variant-numeric: tabular-nums;
@@ -215,14 +215,14 @@ html:not(.dark) .bf-os-decide {
 }
 
 .dark .bf-app {
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-family: var(--bonai-font-body);
 }
 
 .dark .bf-app h1,
 .dark .bf-app h2,
 .dark .bf-page h1,
 .dark .bf-page h2 {
-  font-family: Fraunces, "IBM Plex Sans", Georgia, serif !important;
+  font-family: var(--bonai-font-display) !important;
   font-weight: 560 !important;
   letter-spacing: -.04em !important;
 }
@@ -238,7 +238,7 @@ html:not(.dark) .bf-os-decide {
 .dark .bf-kicker,
 .dark .bf-page .bf-kicker {
   color: #9aa8a1 !important;
-  font-family: "IBM Plex Sans", sans-serif !important;
+  font-family: var(--bonai-font-body) !important;
   font-weight: 600 !important;
   letter-spacing: .18em !important;
   text-transform: uppercase;
@@ -314,7 +314,7 @@ html:not(.dark) .bf-os-decide {
 .dark .bf-plan-studio-header h1,
 .dark .bf-movements-header h1 {
   color: #f3f6f4 !important;
-  font-family: Fraunces, "IBM Plex Sans", Georgia, serif !important;
+  font-family: var(--bonai-font-display) !important;
 }
 
 .dark .bf-movements-header h1 em,
@@ -467,7 +467,7 @@ html:not(.dark) .bf-os-decide {
   border-radius:20px;
 }
 .bf-review-today-banner > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.bf-review-today-banner p { margin: 0; font: 600 0.62rem/1.2 "IBM Plex Sans", sans-serif; letter-spacing: 0.08em; color: var(--cf-warning, #8b630e); }
+.bf-review-today-banner p { margin: 0; font: 600 0.62rem/1.2 "Inter", sans-serif; letter-spacing: 0.08em; color: var(--cf-warning, #8b630e); }
 .bf-review-today-banner strong { font-size: 0.95rem; }
 .bf-review-today-banner span { font-size: 0.78rem; color: var(--cf-muted, #5a675f); }
 .bf-review-today-banner > button {
@@ -478,7 +478,7 @@ html:not(.dark) .bf-os-decide {
   border-radius: 999px;
   background: var(--cf-primary-strong, #1f5240);
   color: var(--cf-on-primary, #fff);
-  font: 750 0.78rem/1 "IBM Plex Sans", sans-serif;
+  font: 750 0.78rem/1 "Inter", sans-serif;
 }
 .bf-dock-review-badge {
   position: sticky;
@@ -489,7 +489,7 @@ html:not(.dark) .bf-os-decide {
   padding: 10px 14px;
   border-radius: 999px;
   box-shadow:var(--bf-shadow-rest);
-  font: 750 0.82rem/1 "IBM Plex Sans", sans-serif;
+  font: 750 0.82rem/1 "Inter", sans-serif;
   justify-content: center;
 }
 .os-dock button { position: relative; }
@@ -514,7 +514,7 @@ html:not(.dark) .bf-os-decide {
   border-radius:12px;
   background: var(--cf-surface-alt, #f4f2eb);
   color: var(--cf-ink, #1a2420);
-  font: 750 0.9rem/1.2 "IBM Plex Sans", sans-serif;
+  font: 750 0.9rem/1.2 "Inter", sans-serif;
   text-align: left;
 }
 .bf-journal-bank-import small {
@@ -532,7 +532,7 @@ html:not(.dark) .bf-os-decide {
   margin-top: 6px;
   padding: 3px 8px;
   border-radius: 999px;
-  font: 600 10px/1.2 "IBM Plex Sans", sans-serif;
+  font: 600 10px/1.2 "Inter", sans-serif;
   letter-spacing: .04em;
   text-transform: uppercase;
 }
@@ -622,7 +622,7 @@ html:not(.dark) .bf-os-decide {
 .bf-week-digest.good { border-left: 3px solid #28705a; }
 .bf-week-digest.watch { border-left: 3px solid #dba72b; }
 .bf-week-digest.risk { border-left: 3px solid #cc664f; }
-.bf-week-digest b { font: 600 15px/1.2 "IBM Plex Sans", Georgia, serif; }
+.bf-week-digest b { font: 600 15px/1.2 "Inter", "Inter", sans-serif; }
 .bf-week-digest small { color: var(--cf-muted, #6c7f77); font-size: 12px; line-height: 1.4; }
 
 /* Feed familie pe Astăzi */
@@ -655,7 +655,7 @@ html:not(.dark) .bf-os-decide {
 }
 .bf-os-day b small {
   margin-left: 2px;
-  font: 600 9px/1 "IBM Plex Sans", sans-serif;
+  font: 600 9px/1 "Inter", sans-serif;
   letter-spacing: 0;
   opacity: .7;
 }
@@ -808,7 +808,7 @@ html body .os-shell .bf-today-workspace:not(.is-simple) > .bf-today-side > .bf-t
     border-radius: 999px;
     background: var(--cf-primary);
     color: var(--cf-on-primary, #fff);
-    font: 700 16px/1 "IBM Plex Sans", system-ui, sans-serif;
+    font: 700 16px/1 "Inter", system-ui, sans-serif;
     box-shadow: 0 12px 28px color-mix(in srgb, var(--cf-ink) 28%, transparent);
   }
 }

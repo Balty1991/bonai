@@ -1,8 +1,8 @@
 /* Etapele 3–7: scară, densitate, grafice, teme. Fără culori noi în afara tokenilor. */
 
 :root {
-  --bf-font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --bf-font-display: Fraunces, Palatino, "Palatino Linotype", serif;
+  --bf-font-sans: var(--bonai-font-body);
+  --bf-font-display: var(--bonai-font-display);
   --bf-alert: #b42318;
   --bf-radius-field: 12px;
   --bf-radius-card: 20px;
@@ -61,7 +61,7 @@ details.bf-plan-tools:not([open]) > :not(summary) {
 
 .bf-movement-timeline strong,
 .bf-obligation-entry strong {
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--bonai-font-display);
   font-variant-numeric: tabular-nums;
   font-weight: 560;
   font-size: 16px;
@@ -382,7 +382,7 @@ html.theme-navy {
     box-shadow: var(--ds-shadow-card) !important;
   }
   html body .os-shell .bf-page :is(.bf-movements-header, .bf-plan-studio-header, .bf-insights-header, .bf-upcoming-hero, .bf-topline) h1:not(.os-amount) {
-    font-family: var(--bf-font-display, Fraunces, Georgia, serif) !important;
+    font-family: var(--bonai-font-display) !important;
     font-size: 24px !important;
     font-weight: 600 !important;
     line-height: 1.15 !important;
