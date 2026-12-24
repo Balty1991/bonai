@@ -1575,3 +1575,10 @@ html[data-app="shop"] :is(.bn-report-items, .bn-rs-items) > li.bn-item-row:has(>
 .bn-item-seen > li { display: flex; justify-content: space-between; gap: 10px; color: var(--bn-muted); font-size: 12px; }
 .bn-item-seen > li > span { min-width: 0; overflow-wrap: anywhere; }
 .bn-item-seen > li > b { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.bn-report-export{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
+
+.bf-weekly-brief{margin-bottom:12px}
+.bf-weekly-brief h3{margin:4px 0 2px}
+.bf-weekly-brief-range{margin:0 0 8px;opacity:.75}
+.bf-weekly-brief-lines{display:grid;gap:6px;margin:0;padding-left:18px;line-height:1.45}

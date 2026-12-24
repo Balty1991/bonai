@@ -3,13 +3,14 @@
  * produse și magazine; plățile fixe separat (rate, împrumuturi, abonamente, facturi); totalul.
  */
 import { useMemo, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, Share2 } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, FileArchive, FileText, Share2 } from "lucide-react";
 import { isoToday, type AppData } from "@/lib/finance-data";
 import { buildReport, change, reportText, reportTitle, type FixedGroupId, type QuantityUnit, type ReportGrain, type ReportRow } from "@/lib/reports";
 import { quickIcon } from "@/lib/quick-expense";
 import { habitInsights } from "@/lib/habit-insights";
 import { CategoryItemRow } from "@/components/CategoryItemRow";
 import { receiptsLabel, t } from "@/lib/i18n";
+import { exportMonthlyPackage, exportMonthlyPdf } from "@/lib/monthly-export";
 
 /** „12,4 kg”, „3,5 l”, „46 buc”, cu spațiu nedespărțitor. */
 const qty = (v: number, unit: QuantityUnit) => `${v.toLocaleString("ro-RO", { maximumFractionDigits: unit === "buc" ? 0 : 1 })}\u00a0${unit}`;
@@ -99,6 +100,10 @@ export function ShopReports({ data }: { data: AppData }) {
       </div>}
       {empty && <p className="sh-muted">{t("Nimic notat în perioada asta. Scanează bonuri sau mergi înapoi cu săgeata.")}</p>}
       {!empty && <button type="button" className="sh-link" onClick={() => void share()}><Share2 size={16} aria-hidden="true" /> {t("Trimite raportul")}</button>}
+      {!empty && grain === "month" && <div className="bn-report-export">
+        <button type="button" className="sh-link" onClick={() => void exportMonthlyPdf(data, report.from)}><FileText size={16} aria-hidden="true" /> {t("Exportă raportul lunii (PDF)")}</button>
+        <button type="button" className="sh-link" onClick={() => void exportMonthlyPackage(data, report.from)}><FileArchive size={16} aria-hidden="true" /> {t("Pentru familie și cabinet (ZIP cu PDF și CSV)")}</button>
+      </div>}
     </section>
 
     {insights.length > 0 && offset === 0 && <section className="sh-card"><p className="sh-kicker">{t("OBSERVAȚII · ASISTENTUL TĂU")}</p>
