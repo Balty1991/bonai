@@ -13,10 +13,14 @@ import { canScanReceipt } from "@/lib/entitlements";
 import { isOfflineOnly } from "@/lib/ui-prefs";
 import { warmOcr } from "@/lib/receipt-orientation-ocr";
 import { compressReceiptPhoto, lastScanTiming, RECEIPT_SHOTS_MAX, receiptCategories, receiptScanConsented, rememberReceiptScanConsent, ReceiptScanError, requestReceiptScan, scanIdentity, scanToPrefill, warmReceiptScan, type ScanPrefill } from "@/lib/receipt-scan";
+import { enqueueReceipt, getCachedReceipt, hashReceiptImages, putCachedReceipt } from "@/lib/receipt-queue";
+import { ReceiptQueuePanel } from "@/components/ReceiptQueuePanel";
 
 /**
  * „Scanează bonul”: poza → articolele pe categorii, în formular. Poza pleacă la
- * Google Gemini (sau Anthropic Claude, ca rezervă) doar ca să fie citită; nu o păstrăm nici pe telefon, nici pe server.
+ * Google Gemini (sau Anthropic Claude, ca rezervă) doar ca să fie citită; nu o păstrăm pe server.
+ * Pe telefon rămâne doar dacă citirea eșuează: intră în coada de scanare (vizibilă, ștearsă de om
+ * sau la citire) și se recitește singură când revine cota sau rețeaua.
  */
 export function ReceiptScanButton({ data, memberId, onResult, hub, onManual }: { data: AppData; memberId?: string; onResult: (prefill: ScanPrefill) => void; hub?: boolean; onManual?: () => void }) {
   const [tipOpen, setTipOpen] = useState(false);
@@ -72,7 +76,7 @@ export function ReceiptScanButton({ data, memberId, onResult, hub, onManual }: {
     if (offlineRef.current) warmOcr();
     setOffline(offlineRef.current);
     if (!offlineRef.current && !receiptScanConsented()) {
-      const ok = await askConfirm(t("Ca să citească bonul, poza pleacă la un serviciu AI (Google Gemini sau Anthropic Claude), care scoate din ea produsele și sumele. Poza nu se păstrează: nici pe telefon, nici pe serverul nostru. Restul bugetului rămâne pe telefon."), { title: t("Scanarea bonului"), confirmLabel: t("Am înțeles, scanez") });
+      const ok = await askConfirm(t("Ca să citească bonul, poza pleacă la un serviciu AI (Google Gemini sau Anthropic Claude), care scoate din ea produsele și sumele. Poza nu se păstrează pe serverul nostru. Dacă citirea nu reușește (de pildă s-a terminat cota de azi), poza rămâne doar pe telefon, în coada de scanare, până se citește sau o ștergi tu. Restul bugetului rămâne pe telefon."), { title: t("Scanarea bonului"), confirmLabel: t("Am înțeles, scanez") });
       if (!ok) return;
       rememberReceiptScanConsent();
     }
@@ -103,6 +107,7 @@ export function ReceiptScanButton({ data, memberId, onResult, hub, onManual }: {
     // Identitatea pornește odată cu pregătirea pozei, nu după ea.
     const identity = offlineRef.current ? undefined : scanIdentity();
     identity?.catch(() => undefined);
+    let prepared: Array<{ data: string; mimeType: string }> = [];
     try {
       const images = [];
       for (const file of files) {
@@ -110,10 +115,15 @@ export function ReceiptScanButton({ data, memberId, onResult, hub, onManual }: {
         images.push({ data: photoData, mimeType });
         setProcessed(images.length);
       }
+      prepared = images;
       const photoMs = Math.round(performance.now() - started);
+      // Același bon scanat de două ori nu mai pleacă la Gemini: rezultatul vine din cache-ul de pe telefon.
+      const hash = offlineRef.current ? undefined : await hashReceiptImages(images);
+      const cached = hash ? getCachedReceipt(hash) : undefined;
       const receipt = offlineRef.current
         ? await (await import("@/lib/receipt-offline")).offlineReadReceipt(images, receiptCategories(data))
-        : await requestReceiptScan(images, receiptCategories(data), { receiptCount: data.receipts.length, roomId: getActiveFamilyRoom(), identity });
+        : cached ?? await requestReceiptScan(images, receiptCategories(data), { receiptCount: data.receipts.length, roomId: getActiveFamilyRoom(), identity });
+      if (hash && !cached && !offlineRef.current) putCachedReceipt(hash, receipt);
       const timing = offlineRef.current ? undefined : lastScanTiming();
       // Serverul trimite numărătoarea adevărată; local doar dacă un server vechi n-a trimis-o.
       if (!offlineRef.current && !readAiQuota()?.at) recordAiScan(isoToday());
@@ -126,6 +136,10 @@ export function ReceiptScanButton({ data, memberId, onResult, hub, onManual }: {
       setStore(receipt.store || undefined);
       setReveal({ items: final.lines.map((line) => ({ name: line.label, amount: line.amount })), total: prefill.amount, prefill: final });
     } catch (reason) {
+      // Bonul nereușit nu se pierde: intră în coadă și se recitește singur când revine cota sau rețeaua.
+      if (prepared.length && !offlineRef.current) {
+        void enqueueReceipt({ images: prepared, categories: receiptCategories(data), receiptCount: data.receipts.length, roomId: getActiveFamilyRoom() }).catch(() => undefined);
+      }
       const offline = typeof navigator !== "undefined" && navigator.onLine === false;
       console.warn("[BonAI] scanare eșuată", reason);
       setErrorCode(reason instanceof ReceiptScanError ? reason.code : "");
@@ -150,6 +164,7 @@ export function ReceiptScanButton({ data, memberId, onResult, hub, onManual }: {
   </div></div> : null;
   return <section className="bf-scan-receipt" aria-busy={busy}>
     {errorBox}
+    <ReceiptQueuePanel data={data} onOpen={(receipt) => onResult(scanToPrefill(receipt, data, memberId))} />
     {!busy && pending.length > 0 ? <div className="bf-scan-note" role="status">
       <p>{pending.length === 1 ? t("Poza e gata. Bonul e lung? Fă și o poză cu partea următoare, apoi citește-le împreună.") : t("{count} poze ale aceluiași bon. Se citesc împreună, ca un singur bon.", { count: pending.length })}</p>
       <div className="bf-scan-check-actions">
