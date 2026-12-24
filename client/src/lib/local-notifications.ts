@@ -12,6 +12,7 @@ import { isAppLockEnabled } from "@/lib/app-lock";
 import { notifyKindOf, readNotifyPrefs } from "@/lib/notify-prefs";
 import { warrantyReminders } from "@/lib/warranties";
 import { savingsOpportunity } from "@/lib/shop-insights";
+import { buildWeeklyBrief, weeklyBriefNotification } from "@/lib/weekly-brief";
 import { debtNextDue, isBankCost, isOpenCost, paidThisCycle } from "@/lib/debts-tracker";
 import { nextDue } from "./house-costs";
 const daysBetweenIso = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86_400_000);
@@ -431,6 +432,19 @@ function buildAlerts(data: AppData): PlannedAlert[] {
       at,
       tag: `price-week-${isoDate(at)}`,
     });
+  }
+
+  // Brief-ul săptămânal „Unde s-au dus banii": duminică la 19:00, despre săptămâna care se încheie,
+  // doar dacă a fost ceva de povestit. Determinist, din datele de pe telefon (weekly-brief.ts).
+  {
+    const brief = buildWeeklyBrief(data, today);
+    if (brief.total > 0) {
+      const note = weeklyBriefNotification(brief);
+      const toSunday = (7 - new Date().getDay()) % 7;
+      let atBrief = atLocalHour(toSunday, 19, 0);
+      if (atBrief.getTime() <= Date.now()) atBrief = atLocalHour(toSunday + 7, 19, 0);
+      alerts.push({ id: id++, title: note.title, body: lockSafeBody(note.body), at: atBrief, tag: `weekly-brief-${isoDate(atBrief)}` });
+    }
   }
 
   // Ce a oprit omul din Setări nu se programează; cele mai apropiate întâi.

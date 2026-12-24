@@ -60,6 +60,7 @@ const money2 = (value: number) => value.toLocaleString("ro-RO", { minimumFractio
 
 /** Paywall în context: arată ce deblochează exact cardul ascuns, cu prețurile și proba. */
 const ShopReports = lazy(() => import("@/components/ShopReports"));
+import { WeeklyBrief } from "@/components/WeeklyBrief";
 const InsightsPanel = lazy(() => import("@/components/InsightsPanel"));
 
 /**
@@ -375,7 +376,7 @@ export function PricesView({ data, onChange }: { data: AppData; onChange: (next:
   const [tab, setTab] = useState<"products" | "stores" | "stats">(() => { const first = nextPricesTab || "products"; nextPricesTab = undefined; return first; });
   return <div className="sh-page">
     <div className="sh-tabs" role="tablist">{([["products", t("Produse")], ["stores", t("Magazine")], ["stats", t("Rapoarte")]] as const).map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? "is-on" : undefined} onClick={() => setTab(id)}>{label}</button>)}</div>
-    {tab === "products" ? <ProductsView data={data} onChange={onChange} barcode={<Suspense fallback={null}><BarcodeCheck data={data} onChange={onChange} compact /></Suspense>} /> : tab === "stats" ? <Suspense fallback={null}><ShopReports data={data} /></Suspense> : <StoresView data={data} />}
+    {tab === "products" ? <ProductsView data={data} onChange={onChange} barcode={<Suspense fallback={null}><BarcodeCheck data={data} onChange={onChange} compact /></Suspense>} /> : tab === "stats" ? <Suspense fallback={null}><><WeeklyBrief data={data} /><ShopReports data={data} /></></Suspense> : <StoresView data={data} />}
   </div>;
 }
 

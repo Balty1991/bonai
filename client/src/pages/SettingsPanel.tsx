@@ -130,6 +130,7 @@ function LocalAlertsSettings({ data }: { data: AppData }) {
     backup: [t("Copia de siguranță"), t("Dacă n-ai mai salvat o copie de peste 30 de zile.")],
     warranty: [t("Garanții și retururi"), t("Cu o zi înainte de ultima zi de retur și cu 30 de zile înainte să expire garanția.")],
     prices: [t("Unde e mai ieftin"), t("Sâmbătă dimineața, produsul tău care e mai ieftin în alt magazin.")],
+    brief: [t("Brief-ul săptămânal"), t("Duminică seara, unde s-au dus banii săptămâna asta: total, comparație și observațiile săptămânii.")],
   };
 
 

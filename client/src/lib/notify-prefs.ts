@@ -4,7 +4,7 @@
  */
 import { safeSetItem } from "@/lib/safe-storage";
 
-export const NOTIFY_KINDS = ["bills", "backup", "warranty", "prices"] as const;
+export const NOTIFY_KINDS = ["bills", "backup", "warranty", "prices", "brief"] as const;
 export type NotifyKind = (typeof NOTIFY_KINDS)[number];
 export type NotifyPrefs = { off: NotifyKind[] };
 
@@ -16,6 +16,7 @@ export function notifyKindOf(tag: string): NotifyKind {
   if (/^backup-/.test(tag)) return "backup";
   if (/^warranty-/.test(tag)) return "warranty";
   if (/^price-/.test(tag)) return "prices";
+  if (/^weekly-brief-/.test(tag)) return "brief";
   return "bills";
 }
 
