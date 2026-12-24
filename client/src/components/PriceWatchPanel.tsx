@@ -10,6 +10,7 @@ import { isoToday, type AppData } from "@/lib/finance-data";
 import { sgrBalance } from "@/lib/sgr-balance";
 import { ProductInsights } from "@/components/ProductInsights";
 import { basketCandidates, productPriceHistories, referenceBasket } from "@/lib/price-history";
+import { productPriceDetail } from "@/lib/product-price-detail";
 import { fmtExact, dateText } from "@/pages/home-kit";
 import { t } from "@/lib/i18n";
 
@@ -28,6 +29,7 @@ const Trend = ({ percent }: { percent: number }) => {
 
 export function PriceWatchPanel({ data, onChange }: { data: AppData; onChange: (value: AppData) => void }) {
   const [windowDays, setWindowDays] = useState<(typeof WINDOWS)[number]>(90);
+  const [openKey, setOpenKey] = useState<string>();
   const histories = useMemo(() => productPriceHistories(data), [data.receipts]);
   const candidates = useMemo(() => basketCandidates(data, 24), [data.receipts]);
   const selected = data.settings.basketProducts;
@@ -157,7 +159,9 @@ export function PriceWatchPanel({ data, onChange }: { data: AppData; onChange: (
               <footer>
                 <Trend percent={item.changePercent} />
                 <small>{t("de la {amount} pe {date}", { amount: fmtExact.format(item.earliest.amount), date: dateText(item.earliest.date) })}</small>
+                <button type="button" className="bf-link-button" aria-expanded={openKey === item.key} onClick={() => setOpenKey(openKey === item.key ? undefined : item.key)}>{openKey === item.key ? t("Ascunde istoricul") : t("Istoricul complet")}</button>
               </footer>
+              {openKey === item.key && <PriceDetail data={data} productKey={item.key} />}
             </article>
           ))}
         </div>
@@ -182,5 +186,30 @@ function SgrCard({ data }: { data: AppData }) {
       <p className="bf-price-intro"><b>{t("Luna asta")}:</b> {line(month)}.<br /><b>{t("Anul acesta")}:</b> {line(year)}.</p>
       <p className="bf-price-intro">{t("Voucherele de la automat le notezi ca venit (ex. „Voucher SGR”), pe sursa de tip voucher.")}</p>
     </section>
+  );
+}
+
+/** Istoricul complet al unui produs: cronologia ta între magazine + prețurile comunității, separat. */
+function PriceDetail({ data, productKey }: { data: AppData; productKey: string }) {
+  const detail = useMemo(() => productPriceDetail(data, productKey), [data, productKey]);
+  if (!detail) return null;
+  return (
+    <div className="bf-price-detail">
+      <p className="bf-kicker">{t("CRONOLOGIA CUMPĂRĂRILOR TALE")}</p>
+      <ul className="bf-price-timeline">
+        {detail.timeline.slice(0, 10).map((item, index) => (
+          <li key={`${item.receiptId}-${index}`}><span>{dateText(item.date)}</span><span>{item.vendor}</span><b>{fmtExact.format(item.amount)}</b></li>
+        ))}
+      </ul>
+      {detail.community.length > 0 && <>
+        <p className="bf-kicker">{t("DIN COMUNITATE")}</p>
+        <p className="bf-price-community-note">{t("În {city}, alții au plătit (preț pe unitate — separat de prețurile tale pe bucată):", { city: detail.communityCity || "" })}</p>
+        <ul className="bf-price-timeline">
+          {detail.community.slice(0, 5).map((line, index) => (
+            <li key={index}><span>{line.vendor}</span><span>/ {line.per}</span><b>{fmtExact.format(line.price)}</b></li>
+          ))}
+        </ul>
+      </>}
+    </div>
   );
 }

@@ -51,3 +51,9 @@
   .bf-price-basket-lines article{grid-template-columns:1fr!important}
   .bf-price-basket-lines>article>span{white-space:normal!important}
 }
+
+.bf-price-detail{margin-top:10px;border-top:1px solid var(--cf-line);padding-top:10px}
+.bf-price-timeline{display:grid;gap:4px;margin:6px 0 10px;padding:0;list-style:none}
+.bf-price-timeline li{display:flex;gap:10px;align-items:baseline;font-size:13px}
+.bf-price-timeline li b{margin-left:auto;font-variant-numeric:tabular-nums}
+.bf-price-community-note{margin:4px 0;font-size:13px;color:var(--cf-muted)}
