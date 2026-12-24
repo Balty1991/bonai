@@ -3,6 +3,9 @@
 **Stare (1.1.94):** codul e gata, dar oprit: `BILLING_LIVE = false` în `client/src/lib/entitlements.ts`.
 Cât e `false`, toată lumea are Familia (perioada de testare), iar butoanele de cumpărare nu apar.
 
+> **Decizie probă (24 dec. 2026, închisă): proba rămâne diferențiată — 30 de zile la Familia (buget), 14 zile la planurile Cumpărături.**
+> Motivare: Familia își dovedește valoarea doar pe un ciclu salarial complet (salariu → final de lună → bilanț), iar citirea bonurilor e pe Gemini gratuit, deci argumentul de cost pentru scurtarea probei la 14 zile nu se aplică. La Cumpărături valoarea se vede de la primele bonuri, așa că 14 zile ajung. Nu se scurtează nimic aflat deja în rulaj la testeri: proba Familia de 30 de zile rămâne cum e, iar proba Cumpărături de 14 zile (în aplicație, de la al 3-lea bon, fără ofertă de probă în Play) rămâne cum e.
+
 | Parte | Unde |
 |---|---|
 | Cumpărare / restaurare pe telefon | `client/src/lib/billing.ts` (plugin `@capgo/native-purchases`) |
@@ -62,7 +65,7 @@ Fișier: `client/src/lib/entitlements.ts`
 | `BILLING_LIVE` | Master switch. `false` → `currentPlan()` = `"familie"` (totul deblocat pentru test). |
 | `PLANS` | Limite + prețuri catalog (Casa: plicuri fără limită, 2 persoane, 1 telefon; Familia 19,99 / 149, 6 persoane, 6 telefoane). |
 | `PLAY_PRODUCT_IDS` | Mapare SKU → lună/an. |
-| `TRIAL_DAYS` | 14 — copy UI + Play Console. |
+| `TRIAL_DAYS` | 14 — proba planurilor Cumpărături (copy UI + Play Console). Proba Familia e separată: 30 de zile (vezi decizia din 24 dec. 2026, la începutul documentului). |
 | `formatPlanPriceRon` | UI catalog („19,99 lei/lună”). |
 | `canAddEnvelope` / `canAddMember` / `canUseFamilySync` | Gate-uri soft când Billing e live. |
 
