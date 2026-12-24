@@ -146,7 +146,8 @@ public class BugetFamilieNativePlugin extends Plugin {
     for (android.net.Uri uri : uris) {
       try {
         String mime = resolver.getType(uri);
-        if (mime == null || !mime.startsWith("image/")) continue;
+        final boolean isPdf = "application/pdf".equals(mime);
+        if (mime == null || (!mime.startsWith("image/") && !isPdf)) continue;
         String name = "bon-partajat.jpg";
         try (Cursor cursor = resolver.query(uri, new String[] { android.provider.OpenableColumns.DISPLAY_NAME }, null, null, null)) {
           if (cursor != null && cursor.moveToFirst() && cursor.getString(0) != null) name = cursor.getString(0);
@@ -162,6 +163,8 @@ public class BugetFamilieNativePlugin extends Plugin {
           }
         }
         if (buffer.size() == 0 || buffer.size() > 10 * 1024 * 1024) continue;
+        // PDF-ul de bon are plafonul lui, același ca pe server (~4 MB): un document mare nu intră în scanare.
+        if (isPdf && buffer.size() > 4_500_000) continue;
         final JSObject file = new JSObject();
         file.put("name", name);
         file.put("mime", mime);

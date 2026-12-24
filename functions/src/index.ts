@@ -8,6 +8,7 @@ import { getAuth } from "firebase-admin/auth";
 import cors from "cors";
 import { OAuth2Client } from "google-auth-library";
 import Anthropic from "@anthropic-ai/sdk";
+import { RECEIPT_PDF_MIME, RECEIPT_PDF_PAGES_MAX, validateReceiptPdf } from "./receipt-pdf.js";
 
 const geminiApiKey = defineSecret("GEMINI_API_KEY");
 const groqApiKey = defineSecret("GROQ_API_KEY");
@@ -1250,6 +1251,11 @@ function receiptPrompt(count: number) {
   return count > 1 ? `Citește bonul din cele ${count} capturi, ca pe un singur bon.` : "Citește bonul din poză.";
 }
 
+/** Pentru PDF promptul numește fișierul, nu poza: modelul primește documentul întreg. */
+function receiptPromptText(images: ReceiptImage[]) {
+  return images[0]?.mimeType === RECEIPT_PDF_MIME ? "Citește bonul din fișierul PDF." : receiptPrompt(images.length);
+}
+
 function receiptInstruction(categories: string[], count = 1) {
   return `${receiptInstructionBase(categories)}${count > 1 ? RECEIPT_MULTI_NOTE : ""}`;
 }
@@ -1416,7 +1422,7 @@ async function readReceiptWithGemini(apiKey: string, images: ReceiptImage[], cat
     for (const structured of [true, false]) {
       const payload = {
         system_instruction: { parts: [{ text: receiptInstruction(categories, images.length) }] },
-        contents: [{ role: "user", parts: [...images.map((image) => ({ inline_data: { mime_type: image.mimeType, data: image.data } })), { text: structured ? receiptPrompt(images.length) : `${receiptPrompt(images.length)} ${RECEIPT_JSON_SHAPE}` }] }],
+        contents: [{ role: "user", parts: [...images.map((image) => ({ inline_data: { mime_type: image.mimeType, data: image.data } })), { text: structured ? receiptPromptText(images) : `${receiptPromptText(images)} ${RECEIPT_JSON_SHAPE}` }] }],
         generationConfig: {
           temperature: 0,
           // Aceeași poză → același text: numele produselor nu mai variază de la o scanare la alta.
@@ -1701,9 +1707,28 @@ export const readReceipt = onRequest(
         const item = (entry && typeof entry === "object" ? entry : {}) as Record<string, unknown>;
         return {
           data: typeof item.data === "string" ? item.data.replace(/^data:[^,]+,/, "") : "",
-          mimeType: item.mimeType === "image/png" || item.mimeType === "image/webp" ? item.mimeType : "image/jpeg",
+          // PDF-ul de bon (e-bon din e-mail / partajat) își păstrează tipul: îl citește Gemini direct.
+          // Orice alt tip necunoscut rămâne poză JPEG, ca până acum.
+          mimeType: item.mimeType === "image/png" || item.mimeType === "image/webp" || item.mimeType === RECEIPT_PDF_MIME ? item.mimeType : "image/jpeg",
         };
       });
+      // PDF-ul merge singur și trece validarea lui (tip real, mărime, pagini) înainte de cote și de model.
+      const pdfImage = images.find((image) => image.mimeType === RECEIPT_PDF_MIME);
+      const hasPdf = Boolean(pdfImage);
+      if (pdfImage) {
+        if (images.length !== 1) {
+          response.status(400).json({ error: "PDF-ul se citește singur: trimite doar fișierul PDF, fără poze alături.", code: "pdf" });
+          return;
+        }
+        const check = validateReceiptPdf(pdfImage.data);
+        if (!check.ok) {
+          const error = check.reason === "too_big" ? "PDF-ul e prea mare. Pot citi un PDF de cel mult 4 MB — trimite fișierul descărcat din e-mail, fără pagini în plus."
+            : check.reason === "too_many_pages" ? `PDF-ul are ${check.pages} pagini; pot citi cel mult ${RECEIPT_PDF_PAGES_MAX}. Trimite doar paginile cu bonul.`
+            : "Fișierul nu a ajuns întreg sau nu e un PDF. Încearcă să-l trimiți din nou.";
+          response.status(400).json({ error, code: "pdf" });
+          return;
+        }
+      }
       const totalSize = images.reduce((sum, image) => sum + image.data.length, 0);
       if (!images.length || images.length > RECEIPT_IMAGES_MAX || totalSize > RECEIPT_IMAGES_TOTAL_MAX
         || images.some((image) => image.data.length < 2000 || image.data.length > RECEIPT_IMAGE_MAX || !/^[A-Za-z0-9+/=]+$/.test(image.data.slice(0, 4000)))) {
@@ -1733,6 +1758,11 @@ export const readReceipt = onRequest(
       }
       const geminiKey = sanitizeKey(geminiApiKey.value() || "");
       const claudeKey = sanitizeKey(anthropicApiKey.value() || "");
+      // PDF-ul îl citește doar Gemini: un furnizor cerut anume pentru comparații nu-l poate deschide.
+      if (hasPdf && body.provider && body.provider !== "gemini") {
+        response.status(400).json({ error: "PDF-ul se citește doar prin citirea principală (Gemini).", code: "pdf" });
+        return;
+      }
       // Furnizorul: implicit Gemini, cu Claude ca rezervă. „provider” alege unul anume (testul cu bonuri le compară).
       // „groq” e doar pentru comparația din test.
       if (body.provider === "groq") {
@@ -1866,6 +1896,15 @@ export const readReceipt = onRequest(
         }
       };
       const readWith = async () => {
+        if (hasPdf) {
+          // Doar Gemini deschide PDF; Claude și Groq primesc exclusiv imagini, deci nu sunt rezerve aici.
+          if (!geminiKey) throw new GuideCallError("Citirea PDF nu e disponibilă acum.", 503);
+          const providerStartedAt = Date.now();
+          logProviderEvent("provider_started", { provider: "gemini", mode: "pdf", image_count: images.length });
+          const receipt = await readReceiptWithGemini(geminiKey, images, categories, Date.now() + 80_000);
+          logProviderEvent("provider_winner", { provider: "gemini", model: receipt.model, mode: "pdf", image_count: images.length, provider_ms: Date.now() - providerStartedAt, request_ms: Date.now() - startedAt });
+          return receipt;
+        }
         if (usable.length === 2 && usable[0] === "gemini") return hedged();
         const failures: string[] = [];
         let lastError: GuideCallError | undefined;
@@ -1900,7 +1939,7 @@ export const readReceipt = onRequest(
           return await readWith();
         } catch (error) {
           const groqKey = sanitizeKey(groqApiKey.value() || "");
-          if (!groqKey || body.provider) throw error;
+          if (!groqKey || body.provider || hasPdf) throw error;
           const first = error instanceof GuideCallError ? error : new GuideCallError("unknown", 500);
           const groqStartedAt = Date.now();
           logProviderEvent("provider_started", { provider: "groq", mode: "last_resort", image_count: images.length });
@@ -1918,7 +1957,7 @@ export const readReceipt = onRequest(
       try {
         const receipt = await readWithFallback();
         if (!receipt.isReceipt) {
-          response.status(422).json({ error: "Nu am găsit un bon în poză. Încearcă o poză mai de aproape, cu tot bonul în cadru.", code: "not_receipt" });
+          response.status(422).json({ error: hasPdf ? "Nu am găsit un bon în PDF. Verifică fișierul sau trimite o captură a bonului." : "Nu am găsit un bon în poză. Încearcă o poză mai de aproape, cu tot bonul în cadru.", code: "not_receipt" });
           return;
         }
         if (quota) {
@@ -1935,6 +1974,11 @@ export const readReceipt = onRequest(
         const busy = err.status === 429 || err.status === 503;
         // Motivul scurt (modele încercate și coduri) ajunge pe ecran ca omul să-l poată trimite; fără cheie și fără conținutul bonului.
         const reason = err.message.slice(0, 160);
+        if (hasPdf) {
+          const unavailable = err.status === 503;
+          response.status(unavailable ? 503 : busy ? 429 : 502).json({ error: unavailable ? "Citirea PDF nu e disponibilă acum. Încearcă mai târziu sau trimite o captură a bonului din PDF." : busy ? "Scanarea e ocupată acum. Mai încearcă peste un minut." : "Nu am putut citi PDF-ul acum. Mai încearcă o dată sau trimite o captură a bonului din PDF.", code: "pdf", reason });
+          return;
+        }
         response.status(busy ? 429 : 502).json({ error: busy ? "Scanarea e ocupată acum. Mai încearcă peste un minut." : "Nu am putut citi bonul acum. Mai încearcă o dată.", code: busy ? "busy" : "upstream", reason });
       }
     });

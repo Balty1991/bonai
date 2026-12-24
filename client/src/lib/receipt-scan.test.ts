@@ -271,6 +271,30 @@ describe("reducerile pe rând separat (regresia 2.0.2)", () => {
   });
 });
 
+describe("e-bonul PDF (Runda 3)", () => {
+  it("citește fișierul întreg, ca base64, cu tipul PDF păstrat", async () => {
+    const { readReceiptPdfFile } = await import("./receipt-scan");
+    const content = "%PDF-1.4 bon fals de test";
+    const file = new File([content], "e-bon.pdf", { type: "application/pdf" });
+    const out = await readReceiptPdfFile(file);
+    expect(out.mimeType).toBe("application/pdf");
+    expect(atob(out.data)).toBe(content);
+  });
+
+  it("acceptă PDF-ul și după terminația numelui, când tipul lipsește", async () => {
+    const { readReceiptPdfFile } = await import("./receipt-scan");
+    const file = new File(["%PDF-1.4 x"], "bon.PDF", { type: "" });
+    await expect(readReceiptPdfFile(file)).resolves.toMatchObject({ mimeType: "application/pdf" });
+  });
+
+  it("refuză ce nu e PDF și fișierul prea mare", async () => {
+    const { readReceiptPdfFile, RECEIPT_PDF_MAX_BYTES } = await import("./receipt-scan");
+    await expect(readReceiptPdfFile(new File(["poza"], "bon.jpg", { type: "image/jpeg" }))).rejects.toThrow(/nu e un PDF/);
+    const big = new File([new Uint8Array(RECEIPT_PDF_MAX_BYTES + 1)], "bon.pdf", { type: "application/pdf" });
+    await expect(readReceiptPdfFile(big)).rejects.toThrow(/prea mare/);
+  });
+});
+
 describe("reducerea citită cu plus (v5, Mega Image)", () => {
   it("„Reducere prăjitură Alka 2,57” se scade, nu se adună", async () => {
     const { signDiscountLines } = await import("./receipt-scan");

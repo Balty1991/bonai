@@ -12,7 +12,7 @@ import { askConfirm } from "@/lib/confirm-dialog";
 import { canScanReceipt } from "@/lib/entitlements";
 import { isOfflineOnly } from "@/lib/ui-prefs";
 import { warmOcr } from "@/lib/receipt-orientation-ocr";
-import { compressReceiptPhoto, lastScanTiming, RECEIPT_SHOTS_MAX, receiptCategories, receiptScanConsented, rememberReceiptScanConsent, ReceiptScanError, requestReceiptScan, scanIdentity, scanToPrefill, warmReceiptScan, type ScanPrefill } from "@/lib/receipt-scan";
+import { compressReceiptPhoto, lastScanTiming, readReceiptPdfFile, RECEIPT_SHOTS_MAX, receiptCategories, receiptScanConsented, rememberReceiptScanConsent, ReceiptScanError, requestReceiptScan, scanIdentity, scanToPrefill, warmReceiptScan, type ScanPrefill } from "@/lib/receipt-scan";
 import { enqueueReceipt, getCachedReceipt, hashReceiptImages, putCachedReceipt } from "@/lib/receipt-queue";
 import { ReceiptQueuePanel } from "@/components/ReceiptQueuePanel";
 import { observeSharedReceipts } from "@/lib/share-target";
@@ -91,19 +91,35 @@ export function ReceiptScanButton({ data, memberId, onResult, hub, onManual }: {
 
   // Din galerie se pot alege mai multe capturi ale aceluiași bon digital: se citesc împreună, ca un singur bon.
   const read = async (list: FileList | File[] | null | undefined) => {
-    const files = Array.from(list || []).filter((file) => !file.type || file.type.startsWith("image/"));
+    const all = Array.from(list || []);
+    // E-bonul PDF se citește singur și doar online (îl deschide Gemini, nu OCR-ul de pe telefon).
+    const pdfFile = all.find((file) => file.type === "application/pdf" || /\.pdf$/i.test(file.name || ""));
+    const files = all.filter((file) => !file.type || file.type.startsWith("image/"));
     setPending([]);
-    if (!files.length) return;
+    if (pdfFile) {
+      if (all.length !== 1) {
+        setError(t("PDF-ul se citește singur: alege doar fișierul PDF, fără poze alături."));
+        if (galleryRef.current) galleryRef.current.value = "";
+        return;
+      }
+      if (offlineRef.current) {
+        setError(t("PDF-ul se citește doar online, prin AI. Oprește modul offline sau fă o captură a bonului."));
+        return;
+      }
+    }
+    if (!pdfFile && !files.length) return;
     if (files.length > RECEIPT_SHOTS_MAX) {
       setError(t("Alege cel mult {count} capturi pentru un bon.", { count: RECEIPT_SHOTS_MAX }));
       if (galleryRef.current) galleryRef.current.value = "";
       return;
     }
-    lastFiles.current = files;
-    setShots(files.length);
+    const scanFiles = pdfFile ? [pdfFile] : files;
+    lastFiles.current = scanFiles;
+    setShots(scanFiles.length);
     // Poza apare imediat (EXIF aplicat de browser), apoi se înlocuiește lin cu cea pusă drept.
     // Miniaturile apar imediat (EXIF aplicat de browser); bonul virtual se construiește lângă ele.
-    setThumbs((old) => { old.forEach((url) => URL.revokeObjectURL(url)); return files.map((file) => URL.createObjectURL(file)); });
+    // PDF-ul nu are miniatură: animația de scanare merge fără poze.
+    setThumbs((old) => { old.forEach((url) => URL.revokeObjectURL(url)); return pdfFile ? [] : files.map((file) => URL.createObjectURL(file)); });
     setProcessed(0);
     setStore(undefined);
     setBusy(true);
@@ -115,7 +131,11 @@ export function ReceiptScanButton({ data, memberId, onResult, hub, onManual }: {
     let prepared: Array<{ data: string; mimeType: string }> = [];
     try {
       const images = [];
-      for (const file of files) {
+      if (pdfFile) {
+        images.push(await readReceiptPdfFile(pdfFile));
+        setProcessed(1);
+      }
+      for (const file of pdfFile ? [] : files) {
         const { data: photoData, mimeType } = await compressReceiptPhoto(file, files.length > 1 ? 1800 : 2000, offlineRef.current ? "ocr" : "fast");
         images.push({ data: photoData, mimeType });
         setProcessed(images.length);
@@ -210,6 +230,6 @@ export function ReceiptScanButton({ data, memberId, onResult, hub, onManual }: {
     </div>}
     {!busy && !reveal && !hub && !pending.length && <small>{t("Bon lung? Pe hârtie: mai multe poze, una după alta. Digital: alege din galerie toate capturile.")}</small>}
     <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={(event) => addShot(event.target.files)} />
-    <input ref={galleryRef} type="file" accept="image/*" multiple hidden onChange={(event) => void read(event.target.files)} />
+    <input ref={galleryRef} type="file" accept="image/*,application/pdf" multiple hidden onChange={(event) => void read(event.target.files)} />
   </section>;
 }

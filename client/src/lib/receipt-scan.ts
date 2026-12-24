@@ -306,6 +306,32 @@ export async function compressReceiptPhoto(file: File, maxSide = 2000, orient: "
 /** Câte capturi primește un singur bon digital (lung, cu ecranul derulat). */
 export const RECEIPT_SHOTS_MAX = 6;
 
+/** Plafonul pentru un e-bon PDF: același ordin ca pe server (cel mult ~4 MB de fișier). */
+export const RECEIPT_PDF_MAX_BYTES = 4_000_000;
+
+/**
+ * E-bonul ca PDF (descărcat din e-mail sau partajat): nu se comprimă și nu se
+ * îndreaptă ca o poză — pleacă întreg la server, unde îl citește doar Gemini.
+ * Citirea e prin arrayBuffer (fără FileReader), ca să meargă identic peste tot.
+ */
+export async function readReceiptPdfFile(file: File): Promise<{ data: string; mimeType: string }> {
+  if (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name || "")) {
+    throw new Error(t("Fișierul ales nu e un PDF."));
+  }
+  if (file.size > RECEIPT_PDF_MAX_BYTES) {
+    throw new Error(t("PDF-ul e prea mare. Pot citi un PDF de cel mult 4 MB."));
+  }
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let binary = "";
+  const chunk: number[] = [];
+  for (let i = 0; i < bytes.length; i++) {
+    chunk.push(bytes[i]);
+    if (chunk.length === 32_768) { binary += String.fromCharCode.apply(null, chunk); chunk.length = 0; }
+  }
+  if (chunk.length) binary += String.fromCharCode.apply(null, chunk);
+  return { data: btoa(binary), mimeType: "application/pdf" };
+}
+
 let warmed = 0;
 /**
  * La deschiderea centrului de scanare: trezește funcția (un OPTIONS de 204, fără AI, fără cost) și

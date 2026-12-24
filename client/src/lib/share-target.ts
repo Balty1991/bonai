@@ -1,9 +1,10 @@
 /**
  * Bonurile partajate din alte aplicații (Lot 4c): WhatsApp, Gmail sau galeria
- * trimit poza către BonAI (intent SEND / SEND_MULTIPLE, doar imagini).
- * Nativul reține fișierele (SharedFiles în MainActivity), pagina le cere o
- * singură dată prin plugin și le trece prin același flux de scanare ca pozele
- * alese manual. Pe web sau fără plugin, nu se întâmplă nimic.
+ * trimit poza către BonAI (intent SEND / SEND_MULTIPLE, imagini; din Runda 3 și
+ * e-bonul PDF, prin SEND). Nativul reține fișierele (SharedFiles în
+ * MainActivity), pagina le cere o singură dată prin plugin și le trece prin
+ * același flux de scanare ca pozele alese manual. Pe web sau fără plugin, nu
+ * se întâmplă nimic.
  */
 import { Capacitor, registerPlugin } from "@capacitor/core";
 
@@ -37,7 +38,7 @@ export async function consumeSharedReceiptFiles(): Promise<File[]> {
   if (!box) return [];
   try {
     const { files } = await box.api.consumeSharedFiles();
-    return (files || []).filter((file) => file?.data && (file.mime || "image/jpeg").startsWith("image/")).map(sharedPayloadToFile);
+    return (files || []).filter((file) => file?.data && ((file.mime || "image/jpeg").startsWith("image/") || file.mime === "application/pdf")).map(sharedPayloadToFile);
   } catch { return []; }
 }
 

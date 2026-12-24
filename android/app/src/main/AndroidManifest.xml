@@ -33,11 +33,12 @@
             <!-- Scurtăturile de pe iconiță (ține apăsat): Notează, Spune, Lista. -->
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 
-            <!-- Bonuri partajate din WhatsApp, Gmail sau galerie: imaginile ajung în scanare. -->
+            <!-- Bonuri partajate din WhatsApp, Gmail sau galerie: imaginile și e-bonul PDF ajung în scanare. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="image/*" />
+                <data android:mimeType="application/pdf" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.SEND_MULTIPLE" />
