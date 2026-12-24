@@ -15,6 +15,7 @@ import { warmOcr } from "@/lib/receipt-orientation-ocr";
 import { compressReceiptPhoto, lastScanTiming, RECEIPT_SHOTS_MAX, receiptCategories, receiptScanConsented, rememberReceiptScanConsent, ReceiptScanError, requestReceiptScan, scanIdentity, scanToPrefill, warmReceiptScan, type ScanPrefill } from "@/lib/receipt-scan";
 import { enqueueReceipt, getCachedReceipt, hashReceiptImages, putCachedReceipt } from "@/lib/receipt-queue";
 import { ReceiptQueuePanel } from "@/components/ReceiptQueuePanel";
+import { observeSharedReceipts } from "@/lib/share-target";
 
 /**
  * „Scanează bonul”: poza → articolele pe categorii, în formular. Poza pleacă la
@@ -62,6 +63,10 @@ export function ReceiptScanButton({ data, memberId, onResult, hub, onManual }: {
     const timer = window.setInterval(() => setSeconds(Math.floor((Date.now() - started) / 1000)), 1000);
     return () => window.clearInterval(timer);
   }, [busy]);
+  // Bonurile partajate din WhatsApp/Gmail/galerie intră în același flux de citire ca pozele alese manual.
+  const readRef = useRef<((list: FileList | File[] | null | undefined) => Promise<void>) | undefined>(undefined);
+  useEffect(() => observeSharedReceipts((files) => { void readRef.current?.(files); }), []);
+
   if (!canScanReceipt() || isOfflineOnly()) return null;
   const busyText = seconds < 12
     ? offline ? t("Citesc bonul pe telefon, fără internet… {seconds} s", { seconds }) : (shots > 1 ? t("Citesc bonul din {count} capturi… {seconds} s", { count: shots, seconds }) : t("Citesc bonul… {seconds} s", { seconds }))
@@ -151,6 +156,7 @@ export function ReceiptScanButton({ data, memberId, onResult, hub, onManual }: {
     }
   };
 
+  readRef.current = read;
   // După fiecare poză cu camera omul alege: citește acum sau mai fă una cu partea următoare a bonului.
   const addShot = (list: FileList | null | undefined) => {
     const file = Array.from(list || []).find((item) => !item.type || item.type.startsWith("image/"));

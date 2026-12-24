@@ -133,6 +133,49 @@ public class BugetFamilieNativePlugin extends Plugin {
     });
   }
 
+  /**
+   * Bonurile partajate din alte aplicații (WhatsApp, Gmail, galerie): MainActivity le-a reținut
+   * din intent (SharedFiles), pagina le cere o singură dată și le primește ca base64, gata de
+   * fluxul de scanare. Fișierele prea mari sau necitibile se sar, nu blochează restul.
+   */
+  @PluginMethod
+  public void consumeSharedFiles(PluginCall call) {
+    final java.util.List<android.net.Uri> uris = SharedFiles.drain();
+    final com.getcapacitor.JSArray files = new com.getcapacitor.JSArray();
+    final ContentResolver resolver = getContext().getContentResolver();
+    for (android.net.Uri uri : uris) {
+      try {
+        String mime = resolver.getType(uri);
+        if (mime == null || !mime.startsWith("image/")) continue;
+        String name = "bon-partajat.jpg";
+        try (Cursor cursor = resolver.query(uri, new String[] { android.provider.OpenableColumns.DISPLAY_NAME }, null, null, null)) {
+          if (cursor != null && cursor.moveToFirst() && cursor.getString(0) != null) name = cursor.getString(0);
+        } catch (Exception ignored) { }
+        final java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+        try (java.io.InputStream in = resolver.openInputStream(uri)) {
+          if (in == null) continue;
+          final byte[] chunk = new byte[64 * 1024];
+          int read;
+          while ((read = in.read(chunk)) != -1) {
+            buffer.write(chunk, 0, read);
+            if (buffer.size() > 10 * 1024 * 1024) break;
+          }
+        }
+        if (buffer.size() == 0 || buffer.size() > 10 * 1024 * 1024) continue;
+        final JSObject file = new JSObject();
+        file.put("name", name);
+        file.put("mime", mime);
+        file.put("data", android.util.Base64.encodeToString(buffer.toByteArray(), android.util.Base64.NO_WRAP));
+        files.put(file);
+      } catch (Exception ignored) {
+        // Un fișier partajat necitibil nu oprește restul.
+      }
+    }
+    final JSObject result = new JSObject();
+    result.put("files", files);
+    call.resolve(result);
+  }
+
   @PluginMethod
   public void saveBackupToDownloads(PluginCall call) {
     final String name = call.getString("name");

@@ -52,6 +52,8 @@ public class MainActivity extends BridgeActivity {
    * Dacă aplicația e deja vizibilă, onNewIntent semnalează JS să consume imediat.
    */
   private String pendingQuickAction;
+  /** Fișiere partajate spre scanare, încă nepreluate de pagină. */
+  private boolean sharedNotifyPending;
   private boolean nativeBridgesAttached;
   /** WebView-ul e pauzat în fundal; evenimentul JS se pierde dacă îl trimitem din onNewIntent. */
   private boolean activityResumed;
@@ -85,6 +87,7 @@ public class MainActivity extends BridgeActivity {
     // Până la prima pictare, barele sunt negre ca splash-ul; apoi JS pune culorile temei (setChrome).
     applyChrome(ContextCompat.getColor(this, R.color.splash_background), false);
     pendingQuickAction = readQuickAction(getIntent());
+    captureSharedFiles(getIntent());
     if (getBridge() != null) attachNativeBridges(getBridge().getWebView());
     new Handler(Looper.getMainLooper()).postDelayed(this::hideSplashOverlay, 1600);
   }
@@ -240,6 +243,40 @@ public class MainActivity extends BridgeActivity {
       if (activityResumed) notifyWebQuickAction();
       else quickActionNotifyPending = true;
     }
+    if (captureSharedFiles(intent)) {
+      if (activityResumed) notifyWebSharedFiles();
+      else sharedNotifyPending = true;
+    }
+  }
+
+  /** Imaginile partajate din alte aplicații: le reținem pentru pagină, nu le deschidem noi. */
+  private boolean captureSharedFiles(Intent intent) {
+    if (intent == null) return false;
+    final String action = intent.getAction();
+    final ArrayList<android.net.Uri> uris = new ArrayList<>();
+    try {
+      if (Intent.ACTION_SEND.equals(action)) {
+        final Object stream = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+        if (stream instanceof android.net.Uri) uris.add((android.net.Uri) stream);
+      } else if (Intent.ACTION_SEND_MULTIPLE.equals(action)) {
+        final ArrayList<android.net.Uri> list = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
+        if (list != null) uris.addAll(list);
+      }
+    } catch (Exception ignored) {
+      return false;
+    }
+    if (uris.isEmpty()) return false;
+    SharedFiles.offer(uris);
+    return true;
+  }
+
+  private void notifyWebSharedFiles() {
+    final WebView webView = getBridge() != null ? getBridge().getWebView() : null;
+    if (webView == null) return;
+    webView.post(() -> webView.evaluateJavascript(
+      "try{window.dispatchEvent(new CustomEvent('buget-familie:shared-files'))}catch(e){}",
+      null
+    ));
   }
 
   /**
@@ -279,6 +316,10 @@ public class MainActivity extends BridgeActivity {
     if (quickActionNotifyPending && pendingQuickAction != null) {
       quickActionNotifyPending = false;
       notifyWebQuickAction();
+    }
+    if (sharedNotifyPending && SharedFiles.hasPending()) {
+      sharedNotifyPending = false;
+      notifyWebSharedFiles();
     }
   }
 
