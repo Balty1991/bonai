@@ -1777,16 +1777,19 @@ export const readReceipt = onRequest(
         response.status(503).json({ error: "Scanarea nu este configurată.", code: "receipt_key" });
         return;
       }
-      // Gemini întâi; dacă nu răspunde în câteva secunde, pornește și Claude, iar primul bon citit câștigă.
-      // Claude nu pornește deloc când Gemini răspunde la timp (de obicei 3–6 s), deci costul rămâne același.
+      // Decizia lui Alin (24 dec. 2026): citirea principală a bonurilor rămâne Gemini, pentru că e gratuit.
+      // Claude NU mai pornește în paralel pe timeout (cursa veche îl putea face câștigător — și cost — la
+      // citiri obișnuite, doar pentru că Gemini răspundea mai încet). Claude pornește doar ca rezervă, la
+      // eroarea lui Gemini; dacă și el cade (inclusiv credit epuizat), ultima rezervă e Groq (readWithFallback),
+      // iar pe telefon rămâne citirea offline. O cădere Anthropic nu oprește niciodată singură citirea bonurilor.
       const hedged = async () => {
         const raceStartedAt = Date.now();
-        const hedgeMs = 9_000 + 4_000 * (images.length - 1);
+        const hedgeMs = 0;
         let geminiOutcome: "pending" | "success" | "error" = "pending";
         let geminiMs: number | undefined;
         let claudeOutcome: "not_started" | "pending" | "success" | "error" = "not_started";
         let claudeStarted = false;
-        let claudeTrigger: "hedge_timeout" | "gemini_error" | undefined;
+        let claudeTrigger: "gemini_error" | undefined;
         let claudeMs: number | undefined;
         logProviderEvent("provider_started", { provider: "gemini", mode: "hedged", image_count: images.length });
         const gemini = readReceiptWithGemini(geminiKey, images, categories, Date.now() + 45_000 + 5_000 * (images.length - 1)).then(
@@ -1805,10 +1808,9 @@ export const readReceipt = onRequest(
         );
         const claude = new Promise<Awaited<ReturnType<typeof readReceiptWithClaude>>>((resolve, reject) => {
           let started = false;
-          const go = (trigger: "hedge_timeout" | "gemini_error") => {
+          const go = (trigger: "gemini_error") => {
             if (started) return;
             started = true;
-            clearTimeout(timer);
             claudeStarted = true;
             claudeTrigger = trigger;
             claudeOutcome = "pending";
@@ -1829,9 +1831,8 @@ export const readReceipt = onRequest(
               },
             );
           };
-          const timer = setTimeout(() => go("hedge_timeout"), hedgeMs);
-          // Gemini a răspuns: Claude nu mai pornește. Gemini a căzut: Claude pornește acum, nu după pauză.
-          gemini.then(() => clearTimeout(timer), () => go("gemini_error"));
+          // Fără pornire pe timp: Gemini e motorul principal. Doar căderea lui pornește rezerva Claude.
+          gemini.then(() => undefined, () => go("gemini_error"));
         });
         try {
           const winner = await Promise.any([gemini, claude]);
