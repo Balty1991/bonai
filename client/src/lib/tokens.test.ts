@@ -120,7 +120,7 @@ describe("ecranul Astăzi", () => {
     expect(css).not.toMatch(/position:\s*sticky/);
     expect(css).not.toMatch(/min-width:\s*44px/);
     expect(css).toContain("repeat(var(--bf-rhythm-days, 7), minmax(0, 1fr))");
-    expect(css).toContain("--bf-text-min");
+    expect(css).toContain("--bonai-text-micro");
   });
 });
 
@@ -128,9 +128,9 @@ describe("ecranul Mișcări", () => {
   const css = read("movements.css");
 
   it("ridică etichetele și sumele, fără să atingă butonul plus", () => {
-    expect(css).toContain("--bf-text-min");
-    expect(css).toContain("--bf-text-money");
-    expect(css).toContain("--bf-hit");
+    expect(css).toContain("--bonai-text-micro");
+    expect(css).toContain("--bonai-text-money-row");
+    expect(css).toContain("--bonai-hit");
     expect(css).toContain(".bf-movement-actions button");
     expect(css).not.toContain(".bf-movement-add");
     expect(css).not.toMatch(/position:\s*sticky/);
@@ -141,9 +141,9 @@ describe("ecranul Plan", () => {
   const css = read("plan.css");
 
   it("ridică etichetele și sumele mici, fără să micșoreze cifra mare", () => {
-    expect(css).toContain("--bf-text-min");
-    expect(css).toContain("--bf-text-money");
-    expect(css).toContain("--bf-hit");
+    expect(css).toContain("--bonai-text-micro");
+    expect(css).toContain("--bonai-text-money-row");
+    expect(css).toContain("--bonai-hit");
     expect(css).toContain(".bf-plan-header-stat small");
     expect(css).not.toContain(".bf-plan-header-stat b");
     expect(css).not.toContain(".bf-plan-resource-band strong");
@@ -156,9 +156,9 @@ describe("ecranul Obligații", () => {
   const css = read("obligations.css");
 
   it("ridică etichetele și ratele, fără să micșoreze soldul mare", () => {
-    expect(css).toContain("--bf-text-min");
-    expect(css).toContain("--bf-text-money");
-    expect(css).toContain("--bf-hit");
+    expect(css).toContain("--bonai-text-micro");
+    expect(css).toContain("--bonai-text-money-row");
+    expect(css).toContain("--bonai-hit");
     expect(css).toContain(".bf-goals-link");
     expect(css).not.toContain(".bf-obligation-ledger article b");
     expect(css).not.toContain(".bf-debt-plan-total strong");
@@ -172,14 +172,14 @@ describe("ecranul Analiză", () => {
   const css = read("analysis.css");
 
   it("ridică etichetele, fără să lățească lunile din grafic sau cifra mare", () => {
-    expect(css).toContain("--bf-text-min");
-    expect(css).toContain("--bf-text-money");
-    expect(css).toContain("--bf-hit");
+    expect(css).toContain("--bonai-text-micro");
+    expect(css).toContain("--bonai-text-money-row");
+    expect(css).toContain("--bonai-hit");
     expect(css).toContain(".bf-analysis-snapshot-stats small");
     expect(css).not.toContain(".bf-analysis-snapshot-stats b");
     expect(css).not.toContain(".bf-analysis-month-heading");
     expect(css).not.toContain(".bf-spend-donut b");
-    expect(css).not.toMatch(/min-width:\s*var\(--bf-hit/);
+    expect(css).not.toMatch(/min-width:\s*var\(--bonai-hit/);
     expect(css).not.toMatch(/position:\s*sticky/);
   });
 });

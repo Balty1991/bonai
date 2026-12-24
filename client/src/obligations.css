@@ -28,12 +28,12 @@
 .os-shell .bf-obligations-workspace .bf-debt-simulator-result small,
 .os-shell .bf-obligations-workspace .bf-debt-slider-labels,
 .os-shell .bf-obligations-workspace .bf-debt-slider > div {
-  font-size: var(--bf-text-min, 12px) !important;
+  font-size: var(--bonai-text-micro) !important;
 }
 
 @media (max-width: 760px) {
   .os-shell .bf-obligations-workspace .bf-upcoming-hero > div > p:not(.bf-kicker) {
-    font-size: var(--bf-text-min, 12px) !important;
+    font-size: var(--bonai-text-micro) !important;
   }
 }
 
@@ -43,7 +43,7 @@
 .os-shell .bf-obligations-workspace .bf-debt-simulator-summary b,
 .os-shell .bf-obligations-workspace .bf-debt-history b,
 .os-shell .bf-obligations-workspace .bf-debt-history strong {
-  font-size: var(--bf-text-money, 14px) !important;
+  font-size: var(--bonai-text-money-row) !important;
 }
 
 .os-shell .bf-obligations-workspace .bf-goals-link,
@@ -52,12 +52,12 @@
 .os-shell .bf-obligations-workspace .bf-obligation-actions button,
 .os-shell .bf-obligations-workspace .bf-obligation-entry-actions button,
 .os-shell .bf-obligations-workspace .bf-obligation-empty button {
-  min-height: var(--bf-hit, 44px) !important;
+  min-height: var(--bonai-hit) !important;
 }
 
 .os-shell .bf-obligations-workspace .bf-obligation-entry-actions button.delete {
-  width: var(--bf-hit, 44px);
-  min-width: var(--bf-hit, 44px);
-  height: var(--bf-hit, 44px);
+  width: var(--bonai-hit);
+  min-width: var(--bonai-hit);
+  height: var(--bonai-hit);
   padding-inline: 0 !important;
 }

@@ -456,3 +456,53 @@ html.theme-navy {
 }
 
 .bf-scan-error p{margin:0}.bf-scan-error .bf-secondary{margin-top:8px;min-height:44px}
+
+/*
+ * Lot 1, runda 2 — dock unic BonAI. Același dock în ambele moduri (familie și
+ * cumpărături): aceeași formă (pastilă ridicată), aceeași hârtie, aceleași
+ * etichete. Diferența rămâne doar acțiunea centrală: „Notează" pe verde-pin,
+ * „Scanează" pe gradientul AI (--bonai-ai), pentru că scanarea e moment AI.
+ * Regulile stau în ultima foaie din cascadă tocmai ca să bată variantele vechi
+ * pe moduri (--bn-* violet în shop.css, --os-* în foile chrome).
+ */
+html body .bf-app.os-shell .os-dock,
+html[data-app="shop"] body .bf-app.os-shell .os-dock {
+  left: max(12px, env(safe-area-inset-left, 0px)) !important;
+  right: max(12px, env(safe-area-inset-right, 0px)) !important;
+  bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+  border-radius: var(--bonai-radius-hero) !important;
+  border: 1px solid var(--bonai-line) !important;
+  background: color-mix(in srgb, var(--bonai-surface) 94%, transparent) !important;
+  box-shadow: var(--bonai-shadow-sheet) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+html body .bf-app.os-shell .os-dock button,
+html[data-app="shop"] body .bf-app.os-shell .os-dock button {
+  color: var(--bonai-muted) !important;
+  font-family: var(--bonai-font-body) !important;
+  font-size: var(--bonai-text-micro) !important;
+}
+html body .bf-app.os-shell .os-dock button.is-on,
+html body .bf-app.os-shell .os-dock button.active,
+html[data-app="shop"] body .bf-app.os-shell .os-dock button.is-on {
+  background: color-mix(in srgb, var(--bonai-primary) 10%, transparent) !important;
+  color: var(--bonai-primary) !important;
+  box-shadow: none !important;
+}
+html body .bf-app.os-shell .os-dock button.is-on svg,
+html[data-app="shop"] body .bf-app.os-shell .os-dock button.is-on svg {
+  color: var(--bonai-primary) !important;
+}
+html body .bf-app.os-shell .os-dock .os-dock-add-disc {
+  background: var(--bonai-primary) !important;
+  color: var(--bonai-primary-on) !important;
+  box-shadow: var(--bonai-shadow-card) !important;
+}
+html[data-app="shop"] body .bf-app.os-shell .os-dock .os-dock-add-disc {
+  background-color: transparent !important;
+  background-image: var(--bonai-ai) !important;
+  color: var(--bonai-primary-on) !important;
+  box-shadow: var(--bonai-shadow-card) !important;
+  outline: 3px solid var(--bonai-surface);
+}

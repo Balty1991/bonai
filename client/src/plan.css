@@ -38,7 +38,7 @@
 .os-shell .bf-plan-workspace .bf-allocation-history-entry small,
 .os-shell .bf-plan-workspace .bf-allocation-history-entry time,
 .os-shell .bf-plan-workspace .bf-allocation-history-toolbar label {
-  font-size: var(--bf-text-min, 12px) !important;
+  font-size: var(--bonai-text-micro) !important;
 }
 
 .os-shell .bf-plan-workspace .bf-plan-header-stat small {
@@ -51,7 +51,7 @@
 .os-shell .bf-plan-workspace .bf-plan-field select,
 .os-shell .bf-plan-workspace .bf-funding-row select,
 .os-shell .bf-plan-workspace .bf-funding-row input {
-  font-size: var(--bf-text-money, 14px) !important;
+  font-size: var(--bonai-text-money-row) !important;
 }
 
 .os-shell .bf-plan-workspace .bf-pace-switch > button,
@@ -67,17 +67,17 @@
 .os-shell .bf-plan-workspace .bf-plan-field select,
 .os-shell .bf-plan-workspace .bf-funding-row select,
 .os-shell .bf-plan-workspace .bf-funding-row input {
-  min-height: var(--bf-hit, 44px) !important;
+  min-height: var(--bonai-hit) !important;
 }
 
 .os-shell .bf-plan-workspace .bf-funding-row > button {
-  width: var(--bf-hit, 44px) !important;
-  min-width: var(--bf-hit, 44px) !important;
-  height: var(--bf-hit, 44px) !important;
+  width: var(--bonai-hit) !important;
+  min-width: var(--bonai-hit) !important;
+  height: var(--bonai-hit) !important;
 }
 
 .os-shell .bf-plan-workspace .bf-funding-row {
-  grid-template-columns: minmax(0, 1fr) minmax(4.5rem, 6rem) var(--bf-hit, 44px) !important;
+  grid-template-columns: minmax(0, 1fr) minmax(4.5rem, 6rem) var(--bonai-hit) !important;
 }
 
 /*

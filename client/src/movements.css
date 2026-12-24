@@ -13,20 +13,20 @@
 .os-shell .bf-movements-ledger .bf-movement-filter-selects label,
 .os-shell .bf-movements-ledger .bf-movement-day article small,
 .os-shell .bf-movements-ledger .bf-movement-day article em {
-  font-size: var(--bf-text-min, 12px) !important;
+  font-size: var(--bonai-text-micro) !important;
 }
 
 .os-shell .bf-movements-ledger .bf-movement-day > header > span,
 .os-shell .bf-movements-ledger .bf-movement-day > header > span b,
 .os-shell .bf-movements-ledger .bf-movement-day article strong {
-  font-size: var(--bf-text-money, 14px);
+  font-size: var(--bonai-text-money-row);
 }
 
 .os-shell .bf-movements-ledger .bf-movement-actions button {
-  width: var(--bf-hit, 44px);
-  height: var(--bf-hit, 44px);
-  min-width: var(--bf-hit, 44px);
-  min-height: var(--bf-hit, 44px);
+  width: var(--bonai-hit);
+  height: var(--bonai-hit);
+  min-width: var(--bonai-hit);
+  min-height: var(--bonai-hit);
 }
 
 /*
@@ -52,9 +52,9 @@
 }
 .bf-movements-ledger .bf-movements-today-line {
   margin: 2px 0 0;
-  font-size: 13px;
+  font-size: var(--bonai-text-caption);
   font-weight: 600;
-  color: var(--cf-muted, #4a5852);
+  color: var(--bonai-muted);
 }
 /* Detaliul (persoană · sursă · categorie · plic) pe cel mult două rânduri, nu tăiat după 8 litere. */
 .bf-movements-ledger .bf-movement-row .bf-movement-copy small {

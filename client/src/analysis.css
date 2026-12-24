@@ -23,7 +23,7 @@
 .os-shell .bf-insights-workspace .bf-spend-donut small,
 .os-shell .bf-insights-workspace .bf-spend-donut span,
 .os-shell .bf-insights-workspace .bf-analysis-chart button b {
-  font-size: var(--bf-text-min, 12px) !important;
+  font-size: var(--bonai-text-micro) !important;
   letter-spacing: 0.01em !important;
 }
 
@@ -35,26 +35,26 @@
 .os-shell .bf-insights-workspace .bf-analysis-balance article b,
 .os-shell .bf-insights-workspace .bf-analysis-watch strong,
 .os-shell .bf-insights-workspace .bf-analysis-control input {
-  font-size: var(--bf-text-money, 14px) !important;
+  font-size: var(--bonai-text-money-row) !important;
 }
 
 .os-shell .bf-insights-workspace .bf-analysis-scope button,
 .os-shell .bf-insights-workspace .bf-analysis-next-step button,
 .os-shell .bf-insights-workspace .bf-analysis-balance > button,
 .os-shell .bf-insights-workspace .bf-analysis-control input {
-  min-height: var(--bf-hit, 44px) !important;
+  min-height: var(--bonai-hit) !important;
 }
 
 /* Alegerea lunii: <select> cu lunile în română (în locul <input type="month">), cu aspectul câmpului de dinainte. */
 .os-shell .bf-insights-workspace .bf-analysis-control select {
-  min-height: var(--bf-hit, 44px);
+  min-height: var(--bonai-hit);
   padding: 0 36px 0 12px;
   border: 1px solid var(--cf-line);
   border-radius: 12px;
-  background-color: var(--cf-surface, #fff);
+  background-color: var(--bonai-surface);
   color: var(--cf-ink);
   font: inherit;
-  font-size: var(--bf-text-money, 14px);
+  font-size: var(--bonai-text-money-row);
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
@@ -62,13 +62,13 @@
 
 /* Imaginea lunii: previzualizare 4:5, comutator pentru sume, un singur buton. */
 .bf-month-share { display: grid; gap: 14px; width: min(440px, 100%); }
-.bf-month-share header h2 { font-size: 24px; }
+.bf-month-share header h2 { font-size: var(--bonai-text-title); font-family: var(--bonai-font-display); }
 .bf-month-share-preview { display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px; background: color-mix(in srgb, var(--cf-primary) 12%, var(--cf-surface)); color: var(--cf-muted); }
 .bf-month-share-preview img { width: 100%; height: 100%; object-fit: cover; }
-.bf-month-share-preview span { display: grid; justify-items: center; gap: 8px; font-size: 14px; }
+.bf-month-share-preview span { display: grid; justify-items: center; gap: 8px; font-size: var(--bonai-text-body); }
 .bf-month-share-toggle { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--cf-line); border-radius: 14px; background: var(--cf-surface-alt); cursor: pointer; }
 .bf-month-share-toggle input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--cf-primary); }
-.bf-month-share-toggle b { display: block; color: var(--cf-ink); font-size: 15px; }
-.bf-month-share-toggle small { display: block; margin-top: 2px; color: var(--cf-muted); font-size: 13px; line-height: 1.4; }
+.bf-month-share-toggle b { display: block; color: var(--cf-ink); font-size: var(--bonai-text-body); }
+.bf-month-share-toggle small { display: block; margin-top: 2px; color: var(--cf-muted); font-size: var(--bonai-text-caption); line-height: 1.4; }
 .bf-month-share-send { width: 100%; min-height: 50px; }
-.bf-month-share .bf-helper { margin: 0; font-size: 12px; text-align: center; }
+.bf-month-share .bf-helper { margin: 0; font-size: var(--bonai-text-micro); text-align: center; }

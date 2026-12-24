@@ -10,7 +10,7 @@
 .os-shell .bf-today-workspace .bf-os-note,
 .os-shell .bf-today-workspace .os-start-steps small,
 .os-shell .bf-today-workspace .bf-os-day > span:first-child {
-  font-size: var(--bf-text-min, 12px) !important;
+  font-size: var(--bonai-text-micro) !important;
 }
 
 .os-shell .bf-today-workspace .bf-os-rhythm-grid {
@@ -23,7 +23,7 @@
 }
 
 .os-shell .bf-today-workspace .bf-os-day b {
-  font-size: var(--bf-text-money, 14px);
+  font-size: var(--bonai-text-money-row);
 }
 
 .os-shell .bf-today-workspace .bf-os-actions,
@@ -34,21 +34,21 @@
 
 /* Prima săptămână a lunii: imaginea lunii trecute, un rând discret deasupra cifrei zilei. */
 .bf-month-card-cta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 0 0 12px; padding: 10px 8px 10px 14px; border: 1px solid color-mix(in srgb, var(--cf-primary) 28%, var(--cf-line)); border-radius: 18px; background: linear-gradient(120deg, color-mix(in srgb, var(--cf-primary) 12%, var(--cf-surface)), var(--cf-surface) 70%); }
-.bf-month-card-cta-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: var(--cf-on-forest, #fff); background: var(--cf-primary); }
+.bf-month-card-cta-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: var(--bonai-primary-on); background: var(--cf-primary); }
 .bf-month-card-cta-open { display: grid; gap: 2px; min-height: 44px; padding: 0; border: 0; color: var(--cf-ink); background: transparent; text-align: left; }
-.bf-month-card-cta-open b { font-size: 15px; font-weight: 600; }
-.bf-month-card-cta-open small { color: var(--cf-muted); font-size: 13px; line-height: 1.35; }
+.bf-month-card-cta-open b { font-size: var(--bonai-text-body); font-weight: 600; }
+.bf-month-card-cta-open small { color: var(--cf-muted); font-size: var(--bonai-text-caption); line-height: 1.35; }
 .bf-month-card-cta-close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; color: var(--cf-muted); background: transparent; }
 
 /* Antetul cifrei: eticheta „Poți folosi azi” stă pe rândul datei, fără pastila de deasupra. */
-.os-shell .bf-today-workspace .os-hero-top .os-hero-label { margin: 0; color: var(--cf-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; line-height: 1.6; text-transform: uppercase; }
+.os-shell .bf-today-workspace .os-hero-top .os-hero-label { margin: 0; color: var(--cf-muted); font-size: var(--bonai-text-micro); font-weight: 600; letter-spacing: 0.1em; line-height: 1.6; text-transform: uppercase; }
 
 /* Ciclul dintr-o privire: zile până la salariu, intrat, ieșit. */
 .bf-cycle-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin: 16px 0 4px; }
 .bf-cycle-strip > div { display: grid; gap: 2px; min-width: 0; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--cf-primary) 7%, var(--cf-surface)); }
-.bf-cycle-strip dt { color: var(--cf-muted); font-size: 12px; font-weight: 500; }
+.bf-cycle-strip dt { color: var(--cf-muted); font-size: var(--bonai-text-micro); font-weight: 500; }
 /* Suma se rupe pe două rânduri („+5.200” / „lei”) în loc să se taie cu „…” la fontul mare al telefonului. */
-.bf-cycle-strip dd { margin: 0; color: var(--cf-ink); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+.bf-cycle-strip dd { margin: 0; color: var(--cf-ink); font-size: var(--bonai-text-money-row); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
 .bf-cycle-strip dd.income { color: var(--cf-primary-strong, var(--cf-primary)); }
 
 /* Plicurile tale: un rând care derulează, fiecare plic cu inelul lui în culoarea categoriei. */
@@ -58,19 +58,19 @@
 .bf-envelope-strip::-webkit-scrollbar { display: none; }
 .bf-envelope-strip li { flex: 0 0 152px; scroll-snap-align: start; }
 .bf-envelope-strip button { display: grid; gap: 4px; width: 100%; height: 100%; padding: 14px; border: 1px solid var(--cf-line); border-radius: 18px; color: var(--cf-ink); background: var(--cf-surface); text-align: left; }
-.bf-envelope-strip b { overflow: hidden; margin-top: 6px; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.bf-envelope-strip strong { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-.bf-envelope-strip small { color: var(--cf-muted); font-size: 12px; }
+.bf-envelope-strip b { overflow: hidden; margin-top: 6px; font-size: var(--bonai-text-body); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.bf-envelope-strip strong { font-size: var(--bonai-text-section); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.bf-envelope-strip small { color: var(--cf-muted); font-size: var(--bonai-text-micro); }
 .bf-envelope-ring { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: var(--bf-cat, var(--cf-primary)); background: conic-gradient(var(--bf-cat, var(--cf-primary)) calc(var(--bf-used, 0) * 1%), color-mix(in srgb, var(--cf-line) 80%, transparent) 0); }
 .bf-envelope-ring::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--cf-surface); }
 .bf-envelope-ring svg { position: relative; }
-.bf-envelope-strip li.is-over { --bf-cat: var(--bf-alert, #b42318); }
-.bf-envelope-strip li.is-over small { color: var(--bf-alert, #b42318); font-weight: 600; }
-.bf-envelope-strip li.is-watch button { border-color: color-mix(in srgb, var(--cf-warning, #b07d12) 45%, var(--cf-line)); }
+.bf-envelope-strip li.is-over { --bf-cat: var(--bonai-danger); }
+.bf-envelope-strip li.is-over small { color: var(--bonai-danger); font-weight: 600; }
+.bf-envelope-strip li.is-watch button { border-color: color-mix(in srgb, var(--bonai-warning) 45%, var(--cf-line)); }
 
 /* Detaliile cifrei se deschid din pastile mici, una lângă alta, nu din butoane pe toată lățimea. */
 .bf-hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-.bf-hero-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--cf-line);border-radius:999px;color:var(--cf-ink);background:var(--cf-surface);font-size:14px;font-weight:600}
+.bf-hero-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--cf-line);border-radius:var(--bonai-radius-pill);color:var(--cf-ink);background:var(--cf-surface);font-size:var(--bonai-text-body);font-weight:600}
 .bf-hero-chip[aria-expanded]::after{content:"";width:7px;height:7px;margin-left:2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:0.6}
 .bf-hero-chip[aria-expanded="true"],.bf-hero-chip[aria-pressed="true"]{border-color:var(--cf-primary);color:var(--cf-primary-strong,var(--cf-primary));background:color-mix(in srgb,var(--cf-primary) 9%,var(--cf-surface))}
 .bf-hero-chip[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
@@ -79,19 +79,19 @@
 .bf-challenge { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; margin: 4px 0 10px; padding: 14px 10px 14px 14px; border: 1px solid color-mix(in srgb, var(--bf-cat, var(--cf-primary)) 30%, var(--cf-line)); border-radius: 18px; background: color-mix(in srgb, var(--bf-cat, var(--cf-primary)) 7%, var(--cf-surface)); }
 .bf-challenge>div,.bf-trip-today>span:last-child{display:grid;gap:6px;min-width:0}
 html body .bf-trip-today{width:100%;grid-template-columns:auto minmax(0,1fr);color:inherit;font:inherit;text-align:left}
-.bf-challenge-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #fff; background: var(--bf-cat, var(--cf-primary)); }
-.bf-challenge-kicker{display:block;margin:0;color:var(--cf-muted);font-size:12px;font-weight:600;letter-spacing:0.1em}
-.bf-challenge b { color: var(--cf-ink); font-size: 16px; font-weight: 600; }
-.bf-challenge small { color: var(--cf-muted); font-size: 13px; line-height: 1.45; }
+.bf-challenge-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: var(--bonai-primary-on); background: var(--bf-cat, var(--cf-primary)); }
+.bf-challenge-kicker{display:block;margin:0;color:var(--cf-muted);font-size:var(--bonai-text-micro);font-weight:600;letter-spacing:0.1em}
+.bf-challenge b { color: var(--cf-ink); font-size: var(--bonai-text-section); font-weight: 600; }
+.bf-challenge small { color: var(--cf-muted); font-size: var(--bonai-text-caption); line-height: 1.45; }
 .bf-challenge-bar { display: block; height: 8px; overflow: hidden; border-radius: 99px; background: color-mix(in srgb, var(--cf-line) 80%, transparent); }
 .bf-challenge-bar em { display: block; height: 100%; border-radius: inherit; background: var(--bf-cat, var(--cf-primary)); }
-.bf-challenge.is-over .bf-challenge-bar em { background: var(--bf-alert, #b42318); }
+.bf-challenge.is-over .bf-challenge-bar em { background: var(--bonai-danger); }
 .bf-challenge-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 4px; }
 .bf-challenge-actions .bf-primary { min-height: 44px; }
 .bf-challenge-close { display: grid; place-items: center; width: 40px; height: 40px; margin: -6px 0 0; border: 0; border-radius: 12px; color: var(--cf-muted); background: transparent; }
 .bf-greet{display:grid;gap:2px;margin:2px 2px 12px}
-.bf-greet b{color:var(--cf-ink);font:600 22px/1.2 Fraunces,Georgia,serif}
-.bf-greet span{color:var(--cf-muted);font-size:14px;line-height:1.4}
+.bf-greet b{color:var(--cf-ink);font:600 var(--bonai-text-title)/1.2 var(--bonai-font-display)}
+.bf-greet span{color:var(--cf-muted);font-size:var(--bonai-text-body);line-height:1.4}
 .bf-today-workspace.is-entering>*{animation:bf-rise .55s cubic-bezier(.2,.8,.2,1) backwards}
 .bf-today-workspace.is-entering>:nth-child(2){animation-delay:.08s}
 .bf-today-workspace.is-entering>:nth-child(3){animation-delay:.16s}
@@ -100,4 +100,4 @@ html body .bf-trip-today{width:100%;grid-template-columns:auto minmax(0,1fr);col
 @media (prefers-reduced-motion:reduce){.bf-today-workspace.is-entering>*{animation:none}}
 
 /* Cadranul de pe Astăzi, cauza scorului, ultima copie. */
-.bf-today-workspace .bf-health-pulse{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;padding:10px 16px;border-radius:20px;border:1px solid var(--cf-line);background:var(--cf-surface);text-align:center}.bf-today-workspace .bf-health-pulse-gauge{width:clamp(90px,46vw,230px)}.bf-today-workspace .bf-health-pulse-copy{display:grid;gap:4px;min-width:0;max-width:34ch}.bf-today-workspace .bf-health-pulse-copy b{font-size:16px;color:var(--cf-ink)}.bf-today-workspace .bf-health-pulse-copy small{font-size:13px;line-height:1.45;color:var(--cf-muted)}.bf-today-workspace.is-held:not(.is-open){display:flex;flex-direction:column;min-height:100%;box-sizing:border-box}.bf-today-workspace.is-held:not(.is-open) > .bf-health-pulse{flex:1 1 0;min-height:170px;container-type:size}.bf-today-workspace.is-held:not(.is-open) > .bf-health-pulse .bf-health-pulse-gauge{width:max(90px,min(230px,56cqw,(100cqh - 128px) * 1.09))}.os-shell .bf-page.bf-today-workspace.is-held:not(.is-open){padding-bottom:8px !important}.bf-health-cause{display:grid;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--cf-warning,#b17814) 12%,transparent)}.bf-health-cause p{display:grid;gap:4px;margin:0}.bf-health-cause b{color:var(--cf-ink);font-size:15px}.bf-health-cause small{color:var(--cf-muted);font-size:13px;line-height:1.45}.bf-health-cause button{display:inline-flex;align-items:center;justify-content:center;gap:6px;justify-self:start}.bf-today-backup-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:10px 0;padding:10px 14px;border-radius:14px;border:1px solid var(--cf-line);background:var(--cf-surface);font-size:14px;color:var(--cf-ink)}.bf-today-backup-line.is-old{border-color:color-mix(in srgb,var(--cf-warning,#b17814) 45%,var(--cf-line))}
+.bf-today-workspace .bf-health-pulse{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;padding:10px 16px;border-radius:20px;border:1px solid var(--cf-line);background:var(--cf-surface);text-align:center}.bf-today-workspace .bf-health-pulse-gauge{width:clamp(90px,46vw,230px)}.bf-today-workspace .bf-health-pulse-copy{display:grid;gap:4px;min-width:0;max-width:34ch}.bf-today-workspace .bf-health-pulse-copy b{font-size:var(--bonai-text-section);color:var(--cf-ink)}.bf-today-workspace .bf-health-pulse-copy small{font-size:var(--bonai-text-caption);line-height:1.45;color:var(--cf-muted)}.bf-today-workspace.is-held:not(.is-open){display:flex;flex-direction:column;min-height:100%;box-sizing:border-box}.bf-today-workspace.is-held:not(.is-open) > .bf-health-pulse{flex:1 1 0;min-height:170px;container-type:size}.bf-today-workspace.is-held:not(.is-open) > .bf-health-pulse .bf-health-pulse-gauge{width:max(90px,min(230px,56cqw,(100cqh - 128px) * 1.09))}.os-shell .bf-page.bf-today-workspace.is-held:not(.is-open){padding-bottom:8px !important}.bf-health-cause{display:grid;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--bonai-warning) 12%,transparent)}.bf-health-cause p{display:grid;gap:4px;margin:0}.bf-health-cause b{color:var(--cf-ink);font-size:var(--bonai-text-body)}.bf-health-cause small{color:var(--cf-muted);font-size:var(--bonai-text-caption);line-height:1.45}.bf-health-cause button{display:inline-flex;align-items:center;justify-content:center;gap:6px;justify-self:start}.bf-today-backup-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:10px 0;padding:10px 14px;border-radius:14px;border:1px solid var(--cf-line);background:var(--cf-surface);font-size:var(--bonai-text-body);color:var(--cf-ink)}.bf-today-backup-line.is-old{border-color:color-mix(in srgb,var(--bonai-warning) 45%,var(--cf-line))}
