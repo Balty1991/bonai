@@ -1,5 +1,5 @@
 /**
- * Atelierul Financiar — criptare locală a registrului de familie și unirea a două copii.
+ * BonAI — criptare locală a registrului de familie și unirea a două copii.
  * Parola nu se persistă; doar un pachet AES-GCM deja criptat părăsește telefonul.
  * Pe telefon poate rămâne cheia PBKDF2 neexportabilă (vezi family-session.ts).
  */

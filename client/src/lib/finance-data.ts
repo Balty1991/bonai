@@ -1,5 +1,5 @@
 /**
- * Atelierul Financiar 2.0 — registru financiar local, normalizat și portabil.
+ * BonAI — registru financiar local, normalizat și portabil.
  * Toate sumele sunt în RON, toate datele sunt ISO (YYYY-MM-DD), iar identitățile sunt stabile.
  */
 import { rebrandVendor } from "./store-brand";

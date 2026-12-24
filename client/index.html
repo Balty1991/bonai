@@ -8,7 +8,7 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <title>BonAI — bonuri, prețuri, listă de cumpărături</title>
     <meta name="description" content="Un spațiu personal sau comun pentru buget, datorii, economii și decizii financiare clare." />
-    <meta name="theme-color" content="#E4E9E6" />
+    <meta name="theme-color" content="#EEF2EF" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="icon" type="image/svg+xml" href="bf-favicon.svg?v=43" />
@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=43" />
     <link rel="manifest" href="manifest.webmanifest" />
     <style>
-      html, body, #root { margin: 0; background: #E4E9E6; min-height: 100%; }
+      html, body, #root { margin: 0; background: #EEF2EF; min-height: 100%; }
       html.dark, html.dark body, html.dark #root { background: #000000; }
       /*
        * Culorile foii de start (pictate înainte de CSS-ul aplicației) trec prin tokens.
@@ -291,7 +291,7 @@
           root.classList.add("theme-" + theme, "background-" + background);
           var dark = theme !== "white";
           if (dark) root.classList.add("dark");
-          var paint = dark ? "#000000" : "#E4E9E6";
+          var paint = dark ? "#000000" : "#EEF2EF";
           root.style.backgroundColor = paint;
           root.style.colorScheme = dark ? "dark" : "light";
           var meta = document.querySelector('meta[name="theme-color"]');

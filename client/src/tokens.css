@@ -14,6 +14,63 @@
   --bf-hit: 44px;
 }
 
+/*
+ * „Bonul viu” — stratul unic de tokeni BonAI (Lot 1, 24 dec. 2026).
+ * O singură identitate: hârtie caldă + verde-pin calm; gradientul violet→cian
+ * (--bonai-ai) apare DOAR în momentele AI (scanare, asistent, calcul).
+ * Fonturi: doar două familii — Space Grotesk (titluri și cifre mari) și
+ * Inter (text și cifre de rând, mereu tabular pe sume).
+ * Componentele noi folosesc acești tokeni; cei vechi (--cf-*, --os-*, --bn-*)
+ * rămân aliasuri de tranziție până la migrarea fiecărui ecran.
+ */
+:root {
+  /* Spațiu — grilă de 4px */
+  --bonai-space-1: 4px;
+  --bonai-space-2: 8px;
+  --bonai-space-3: 12px;
+  --bonai-space-4: 16px;
+  --bonai-space-5: 20px;
+  --bonai-space-6: 24px;
+  --bonai-space-8: 32px;
+  --bonai-space-10: 40px;
+  /* Tipografie — o singură scară */
+  --bonai-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --bonai-font-body: "Inter", system-ui, sans-serif;
+  --bonai-text-display: 34px;
+  --bonai-text-title: 22px;
+  --bonai-text-section: 17px;
+  --bonai-text-body: 15px;
+  --bonai-text-money-row: 15px;
+  --bonai-text-caption: 13px;
+  --bonai-text-micro: 12px;
+  /* Formă — doar 4 raze */
+  --bonai-radius-control: 10px;
+  --bonai-radius-card: 16px;
+  --bonai-radius-hero: 24px;
+  --bonai-radius-pill: 999px;
+  /* Elevație — doar 2 umbre, fără glow în afara momentelor AI */
+  --bonai-shadow-card: 0 1px 2px rgba(23, 24, 28, 0.05), 0 8px 24px -16px rgba(23, 24, 28, 0.18);
+  --bonai-shadow-sheet: 0 -12px 40px -12px rgba(23, 24, 28, 0.25);
+  /* Mișcare — durate și un singur easing */
+  --bonai-motion-fast: 120ms;
+  --bonai-motion: 200ms;
+  --bonai-motion-slow: 320ms;
+  --bonai-motion-count: 480ms;
+  --bonai-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Culoare — roluri, nu valori răspândite */
+  --bonai-paper: #f6f5f1;
+  --bonai-surface: #ffffff;
+  --bonai-ink: #17181c;
+  --bonai-muted: #5d6068;
+  --bonai-line: #e3e1d9;
+  --bonai-primary: #143c36;
+  --bonai-primary-on: #ffffff;
+  --bonai-success: #177245;
+  --bonai-warning: #b7791f;
+  --bonai-danger: #b42318;
+  --bonai-ai: linear-gradient(120deg, #7c3aed, #4f46e5 55%, #06b6d4);
+}
+
 html.theme-white:not(.bf-tint-sepia, .bf-tint-kid) {
   --cf-bg: #eef2ef !important;
   --cf-surface: #ffffff !important;

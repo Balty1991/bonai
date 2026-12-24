@@ -1,4 +1,4 @@
-/** Atelierul Financiar — container de aplicație calm, editorial și orientat pe decizie. */
+/** BonAI — container de aplicație calm, editorial și orientat pe decizie. */
 import { lazy, Suspense } from "react";
 import { Route, Router as WouterRouter, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
