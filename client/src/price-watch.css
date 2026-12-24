@@ -44,6 +44,11 @@
 .bf-price-vendors span.cheapest b{color:var(--bn-save, #1f7a5a)!important}
 .bf-price-list article>footer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;flex-wrap:wrap!important}
 .bf-price-list article>footer small{color:var(--cf-muted)!important;font:600 10px/1.4 "Inter",sans-serif!important}
+.bf-price-row{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;width:100%!important;background:none!important;border:0!important;padding:0!important;text-align:left!important;cursor:pointer}
+.bf-price-row-main b{display:block!important;color:var(--cf-ink)!important;font:750 13px/1.35 "Inter",sans-serif!important;overflow-wrap:break-word!important}
+.bf-price-row-main small{display:block!important;margin-top:2px!important;color:var(--cf-muted)!important;font:600 10px/1.4 "Inter",sans-serif!important}
+.bf-price-row-side{display:grid!important;justify-items:end!important;gap:2px!important;flex:0 0 auto!important}
+.bf-price-row-side strong{color:var(--cf-ink)!important;font:750 14px/1.2 "Inter",sans-serif!important;white-space:nowrap!important}
 .bf-price-privacy{margin:14px 0 0!important;color:var(--cf-muted)!important;font:600 10px/1.55 "Inter",sans-serif!important}
 
 @media (max-width:520px){

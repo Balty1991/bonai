@@ -55,7 +55,7 @@ function Rows({ rows, limit, icon }: { rows: Array<ReportRow & { extra?: string 
   const shown = all ? rows : rows.slice(0, limit);
   const max = Math.max(1, ...rows.map((row) => row.amount));
   const head = (row: ReportRow & { extra?: string }) => <>
-    <span><b>{icon ? `${icon(row.label)} ` : ""}{t(row.label)}</b><small>{row.extra || (row.items?.length ? (row.items.length === 1 ? t("1 articol · atinge pentru detalii") : t("{count} articole · atinge pentru detalii", { count: row.items.length })) : row.count === 1 ? t("o dată") : t("{count} ori", { count: row.count }))}</small><i aria-hidden="true" style={{ transform: `scaleX(${row.amount / max})` }} /></span>
+    <span><b>{icon ? `${icon(row.label)} ` : ""}{t(row.label)}</b><small>{row.extra || (row.items?.length ? (row.items.length === 1 ? t("1 articol") : t("{count} articole", { count: row.items.length })) : row.count === 1 ? t("o dată") : t("{count} ori", { count: row.count }))}</small><i aria-hidden="true" style={{ transform: `scaleX(${row.amount / max})` }} /></span>
     <b>{lei(row.amount)}<Delta now={row.amount} before={row.previous} /></b>
   </>;
   return <>

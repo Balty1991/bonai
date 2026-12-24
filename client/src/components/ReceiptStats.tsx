@@ -1,10 +1,18 @@
 import { useMemo, useState } from "react";
-import { BarChart3, ChevronLeft, ChevronRight, ScanLine, Store, X } from "lucide-react";
+import { BarChart3, ChevronLeft, ChevronRight, ScanLine, Sparkles, Store, X } from "lucide-react";
 import { isoToday, type AppData } from "@/lib/finance-data";
 import { filterReceiptStatsData, periodRange, periodStats, receiptStoreKey, type CategoryItem, type Grain } from "@/lib/shop-stats";
 import { CATEGORY_COLORS } from "@/lib/receipt-review-model";
 import { CategoryItemRow } from "@/components/CategoryItemRow";
 import { receiptsLabel, t } from "@/lib/i18n";
+import { monthInflation, shrinkflationAlerts } from "@/lib/personal-inflation";
+import { savedWithBonAI } from "@/lib/saved-with-bonai";
+import { currentBonutPlan } from "@/lib/bonut-plan-current";
+import { hasFeature } from "@/lib/bonut-plans";
+import { ProGate } from "@/pages/ShopViews";
+
+const pct = (value: number) => `${value > 0 ? "+" : ""}${value.toLocaleString("ro-RO", { maximumFractionDigits: 1 })}%`;
+const monthNameRo = (month: string) => new Date(`${month}-15T12:00:00`).toLocaleDateString("ro-RO", { month: "long" });
 
 const PERIODS: Array<[Grain, string]> = [
   ["week", "Săptămână"],
@@ -108,6 +116,12 @@ export function ReceiptStats({ data, onScan }: { data: AppData; onScan: () => vo
   const comparePercent = firstMonthStats.total > 0 ? Math.round(compareDifference / firstMonthStats.total * 100) : undefined;
   const monthsAreDifferent = firstMonth !== secondMonth;
   const toggleCategory = (category: string) => setSelectedCategory((current) => current === category ? null : category);
+  /** Inflația ta și economistul locuiesc aici, în Statistici (au plecat de pe Acasă la reorganizare). */
+  const inflation = useMemo(() => monthInflation(data), [data]);
+  const shrink = useMemo(() => shrinkflationAlerts(data, today).slice(0, 2), [data, today]);
+  const savedNow = useMemo(() => savedWithBonAI(data, today), [data, today]);
+  const planNow = currentBonutPlan(data, today);
+  const inflationOn = hasFeature(planNow, "myInflation");
 
   return <div className="sh-page bn-receipt-stats">
     <header className="sh-head">
@@ -203,8 +217,35 @@ export function ReceiptStats({ data, onScan }: { data: AppData; onScan: () => vo
       <p className="sh-muted bn-rs-chart-note">{t("Fiecare bară arată suma bonurilor din ziua sau luna respectivă.")}</p>
     </section>
 
+    {data.receipts.length > 0 && <section className="sh-card bn-rs-inflation">
+      <div className="bn-rs-section-heading"><p className="sh-kicker">{t("INFLAȚIA TA")}</p></div>
+      {!inflationOn
+        ? <p className="sh-muted">{t("PRO · deblochează cu Pro")} — {t("din bonurile tale")}</p>
+        : inflation && inflation.products > 0
+          ? <>
+            <h2 className="sh-title"><span className={inflation.percent > 0 ? "sh-up" : "sh-down"}>{pct(inflation.percent)}</span></h2>
+            <p className="sh-muted">{t("{count} produse urmărite", { count: inflation.products })} · {t("din bonurile tale")}</p>
+            {shrink.map((alert) => <p key={`${alert.key}-${alert.date}`} className="sh-alert"><Sparkles size={15} aria-hidden="true" /> {t("{name}: mai puțin în pachet, {percent} pe {per}", { name: alert.label, percent: pct(alert.perUnitPercent), per: alert.per })}</p>)}
+          </>
+          : <p className="sh-muted">{t("din bonurile tale")}</p>}
+    </section>}
+
+    {(savedNow.total > 0 || savedNow.allTime > 0) && <ProGate data={data} feature="savedWithApp" title={t("Cât ai economisit la cumpărături")} pitch={t("Vezi cât ai economisit din reducerile de pe bonuri și din magazinele mai ieftine, lună de lună.")}>
+      <section className="sh-card">
+        <p className="sh-kicker">{t("AI ECONOMISIT LA CUMPĂRĂTURI · {month}", { month: monthNameRo(savedNow.month).toLocaleUpperCase("ro-RO") })}</p>
+        <h2 className="sh-title"><span className="sh-saved-big">{lei(savedNow.total)}</span></h2>
+        <ul className="sh-list sh-saved-split">
+          {savedNow.discounts > 0 && <li><span><b>{t("Reduceri pe bon")}</b><small>{t("tipărite pe bonurile tale")}</small></span><b className="sh-down">{lei(savedNow.discounts)}</b></li>}
+          {savedNow.store > 0 && <li><span><b>{t("Magazin mai ieftin")}</b><small>{t("față de ce ai dat ultima dată în alt magazin")}</small></span><b className="sh-down">{lei(savedNow.store)}</b></li>}
+          {savedNow.drop > 0 && <li><span><b>{t("Preț mai mic")}</b><small>{t("același magazin, mai ieftin decât data trecută")}</small></span><b className="sh-down">{lei(savedNow.drop)}</b></li>}
+        </ul>
+        {savedNow.allTime > savedNow.total && <p className="sh-muted">{t("De la început: {amount}", { amount: lei(savedNow.allTime) })}</p>}
+        <p className="sh-muted sh-note">{t("Reducerile și prețurile mai mici sunt ale magazinelor. BonAI doar le adună din bonurile tale, ca să vezi cât ai câștigat.")}</p>
+      </section>
+    </ProGate>}
+
     {categoryParts.length > 0 && <section className="sh-card bn-rs-categories">
-      <div className="bn-rs-section-heading"><p className="sh-kicker">{t("PE CATEGORII")}</p><span>{t("Atinge o categorie ca să vezi ce ai cumpărat.")}</span></div>
+      <div className="bn-rs-section-heading"><p className="sh-kicker">{t("PE CATEGORII")}</p></div>
       <div className="bn-rs-category-overview">
         <div className="bn-rs-ring" role="img" aria-label={t("Cheltuielile pe categorii, {period}", { period: stats.title })} style={{ background: ring }}>
           <span><b>{lei(categoryTotal)}</b><small>{t("pe bonuri")}</small></span>
@@ -221,9 +262,7 @@ export function ReceiptStats({ data, onScan }: { data: AppData; onScan: () => vo
         <button type="button" className="bn-rs-category-bar" aria-pressed={selectedCategory === part.category} aria-expanded={selectedCategory === part.category} aria-label={t("Vezi articolele din {category}", { category: t(part.category) })} onClick={() => toggleCategory(part.category)}>
           <span><i style={{ background: part.color }} aria-hidden="true" /><b>{t(part.category)}</b></span>
           <strong>{lei(part.amount)}</strong>
-          <small className="bn-rs-category-count">{selectedCategory === part.category
-            ? (part.items.length === 1 ? t("1 articol") : t("{count} articole", { count: part.items.length }))
-            : (part.items.length === 1 ? t("1 articol · atinge pentru detalii") : t("{count} articole · atinge pentru detalii", { count: part.items.length }))}</small>
+          <small className="bn-rs-category-count">{part.items.length === 1 ? t("1 articol") : t("{count} articole", { count: part.items.length })}</small>
           <span className="bn-rs-category-track" aria-hidden="true"><i style={{ width: `${Math.min(100, part.amount / Math.max(1, categoryTotal) * 100)}%`, background: part.color }} /></span>
         </button>
         {selectedCategory === part.category && part.items.length > 0 && <ul className="bn-rs-items" aria-label={t("Ce ai luat la {category}", { category: t(part.category) })}>{part.items.slice(0, 30).map((item) => <CategoryItemRow key={item.label} item={item} open={openItem === `${part.category}|${item.label}`} onToggle={() => setOpenItem((current) => current === `${part.category}|${item.label}` ? null : `${part.category}|${item.label}`)} />)}{part.items.length > 30 && <li className="bn-rs-items-more">{t("și încă {count}", { count: part.items.length - 30 })}</li>}</ul>}
@@ -231,7 +270,7 @@ export function ReceiptStats({ data, onScan }: { data: AppData; onScan: () => vo
     </section>}
 
     {storeParts.length > 0 && <section className="sh-card bn-rs-stores">
-      <div className="bn-rs-section-heading"><p className="sh-kicker">{t("PE MAGAZINE")}</p><span>{t("Atinge un magazin pentru a filtra.")}</span></div>
+      <div className="bn-rs-section-heading"><p className="sh-kicker">{t("PE MAGAZINE")}</p></div>
       <ul className="bn-rs-store-list" aria-label={t("Filtrează după magazin")}>{storeParts.map((store) => <li key={store.key}>
         <button type="button" className="bn-rs-store-button" aria-pressed={selectedStore === store.key} aria-label={t("Filtrează după magazinul {store}", { store: store.vendor })} onClick={() => setSelectedStore((current) => current === store.key ? null : store.key)}>
           <span className="bn-rs-store-icon" aria-hidden="true"><Store size={17} /></span>

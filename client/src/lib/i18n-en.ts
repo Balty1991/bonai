@@ -214,6 +214,7 @@ export const en: Record<string, string> = {
   "ULTIMELE MIȘCĂRI": "LATEST MOVEMENTS",
   "Vezi tot": "See all",
   "Nicio mișcare încă. Scanează un bon sau notează o cheltuială: ultimele trei apar aici.": "No movements yet. Scan a receipt or note an expense: the latest three show up here.",
+  "PRO · deblochează cu Pro": "PRO · unlock with Pro",
   "Adaugă mișcare": "Add movement",
   "Adaugă bon": "Add receipt",
   "Adăugat din catalog": "Added from the catalog",

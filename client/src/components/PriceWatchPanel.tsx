@@ -142,25 +142,16 @@ export function PriceWatchPanel({ data, onChange }: { data: AppData; onChange: (
         <div className="bf-price-list">
           {histories.slice(0, 30).map((item) => (
             <article key={item.key}>
-              <header>
-                <div>
+              <button type="button" className="bf-price-row" aria-expanded={openKey === item.key} onClick={() => setOpenKey(openKey === item.key ? undefined : item.key)}>
+                <span className="bf-price-row-main">
                   <b>{item.label}</b>
-                  <small>{t("{count} cumpărături · ultima {date}", { count: item.observations.length, date: dateText(item.latest.date) })}</small>
-                </div>
-                <strong>{fmtExact.format(item.latest.amount)}</strong>
-              </header>
-              <div className="bf-price-vendors">
-                {item.byVendor.map((vendor) => (
-                  <span key={vendor.vendor} className={item.byVendor.length > 1 && vendor.vendor === item.cheapest?.vendor ? "cheapest" : ""}>
-                    {vendor.vendor} <b>{fmtExact.format(vendor.amount)}</b>
-                  </span>
-                ))}
-              </div>
-              <footer>
-                <Trend percent={item.changePercent} />
-                <small>{t("de la {amount} pe {date}", { amount: fmtExact.format(item.earliest.amount), date: dateText(item.earliest.date) })}</small>
-                <button type="button" className="bf-link-button" aria-expanded={openKey === item.key} onClick={() => setOpenKey(openKey === item.key ? undefined : item.key)}>{openKey === item.key ? t("Ascunde istoricul") : t("Istoricul complet")}</button>
-              </footer>
+                  <small>{item.latest.vendor || item.cheapest?.vendor || ""} · {dateText(item.latest.date)}</small>
+                </span>
+                <span className="bf-price-row-side">
+                  <strong>{fmtExact.format(item.latest.amount)}</strong>
+                  <Trend percent={item.changePercent} />
+                </span>
+              </button>
               {openKey === item.key && <PriceDetail data={data} productKey={item.key} />}
             </article>
           ))}
